@@ -1,0 +1,327 @@
+﻿--CREATE DATABASE [Toys]
+USE [Toys]
+GO
+/****** Object:  Table [dbo].[Category]    Script Date: 09.11.2026 14:29:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Category](
+	[ID] [int] NOT NULL,
+	[CategoryTovara] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_Category] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Manufacturers]    Script Date: 09.11.2026 14:29:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Manufacturers](
+	[ID] [int] NOT NULL,
+	[Manufacturer] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_Manufacturers] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[OrderProduct]    Script Date: 09.11.2026 14:29:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[OrderProduct](
+	[ID] [int] NOT NULL,
+	[IDOrder] [int] NOT NULL,
+	[Artikul] [nvarchar](255) NOT NULL,
+	[Quantity] [int] NOT NULL,
+ CONSTRAINT [PK_OrderProduct] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Orders]    Script Date: 09.11.2026 14:29:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Orders](
+	[IDOrder] [int] NOT NULL,
+	[OrderDate] [datetime] NOT NULL,
+	[DeliveryDate] [datetime] NOT NULL,
+	[AddressPoint] [int] NOT NULL,
+	[IDUsers] [int] NOT NULL,
+	[Kod] [int] NOT NULL,
+	[IDStatus] [int] NOT NULL,
+ CONSTRAINT [PK_Orders] PRIMARY KEY CLUSTERED 
+(
+	[IDOrder] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Products]    Script Date: 09.11.2026 14:29:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Products](
+	[Artikul] [nvarchar](255) NOT NULL,
+	[Name] [nvarchar](255) NULL,
+	[Unit] [nvarchar](255) NULL,
+	[Price] [float] NULL,
+	[IDSuppliers] [int] NULL,
+	[IDManufacturers] [int] NULL,
+	[IDGategori] [int] NULL,
+	[Discount] [float] NULL,
+	[Quantity] [int] NULL,
+	[Description] [nvarchar](max) NULL,
+	[Image] [nvarchar](255) NULL,
+ CONSTRAINT [PK_Products] PRIMARY KEY CLUSTERED 
+(
+	[Artikul] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PVZ]    Script Date: 09.11.2026 14:29:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PVZ](
+	[ID] [int] NOT NULL,
+	[Index] [int] NOT NULL,
+	[City] [nvarchar](255) NOT NULL,
+	[Street] [nvarchar](255) NOT NULL,
+	[Home] [int] NULL,
+ CONSTRAINT [PK_PVZ] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Roles]    Script Date: 09.11.2026 14:29:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Roles](
+	[ID] [int] NOT NULL,
+	[Name] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_Roles] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Status]    Script Date: 09.11.2026 14:29:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Status](
+	[ID] [int] NOT NULL,
+	[StatusOrder] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_Status] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Suppliers]    Script Date: 09.11.2026 14:29:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Suppliers](
+	[ID] [int] NOT NULL,
+	[Supplier] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_Suppliers] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 09.11.2026 14:29:07 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[ID] [int] NOT NULL,
+	[IDRoles] [int] NULL,
+	[FIO] [nvarchar](255) NULL,
+	[Login] [nvarchar](255) NULL,
+	[Password] [nvarchar](255) NULL,
+ CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+INSERT [dbo].[Category] ([ID], [CategoryTovara]) VALUES (1, N'Игровой набор
+')
+INSERT [dbo].[Category] ([ID], [CategoryTovara]) VALUES (2, N'Конструктор
+')
+INSERT [dbo].[Category] ([ID], [CategoryTovara]) VALUES (3, N'Детский музыкальный инструмент
+')
+INSERT [dbo].[Category] ([ID], [CategoryTovara]) VALUES (4, N'Машинка
+')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (1, N'ABSпластик')
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (2, N'BambiniFelici')
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (3, N'Junion')
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (1, 1, N'PMEZMH', 2)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (2, 1, N'BPV4MM', 2)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (3, 2, N'JVL42J', 1)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (4, 2, N'F895RB', 1)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (5, 3, N'3XBOTN', 10)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (6, 3, N'3L7RCZ', 10)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (7, 4, N'S72AM3', 5)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (8, 4, N'2G3280', 4)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (9, 5, N'MIO8YV', 2)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (10, 5, N'UER2QD', 2)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (11, 6, N'PMEZMH', 2)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (12, 6, N'BPV4MM', 2)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (13, 7, N'JVL42J', 1)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (14, 7, N'F895RB', 1)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (15, 8, N'3XBOTN', 10)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (16, 8, N'3L7RCZ', 10)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (17, 9, N'S72AM3', 5)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (18, 9, N'2G3280', 4)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (19, 10, N'MIO8YV', 2)
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [Artikul], [Quantity]) VALUES (20, 10, N'UER2QD', 2)
+GO
+INSERT [dbo].[Orders] ([IDOrder], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (1, CAST(N'2025-02-27T00:00:00.000' AS DateTime), CAST(N'2025-04-20T00:00:00.000' AS DateTime), 1, 7, 901, 2)
+INSERT [dbo].[Orders] ([IDOrder], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (2, CAST(N'2024-09-28T00:00:00.000' AS DateTime), CAST(N'2025-04-21T00:00:00.000' AS DateTime), 11, 8, 902, 2)
+INSERT [dbo].[Orders] ([IDOrder], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (3, CAST(N'2025-03-21T00:00:00.000' AS DateTime), CAST(N'2025-04-22T00:00:00.000' AS DateTime), 2, 9, 903, 2)
+INSERT [dbo].[Orders] ([IDOrder], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (4, CAST(N'2025-02-20T00:00:00.000' AS DateTime), CAST(N'2025-04-23T00:00:00.000' AS DateTime), 11, 10, 904, 2)
+INSERT [dbo].[Orders] ([IDOrder], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (5, CAST(N'2025-03-17T00:00:00.000' AS DateTime), CAST(N'2025-04-24T00:00:00.000' AS DateTime), 2, 7, 905, 2)
+INSERT [dbo].[Orders] ([IDOrder], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (6, CAST(N'2025-03-01T00:00:00.000' AS DateTime), CAST(N'2025-04-25T00:00:00.000' AS DateTime), 15, 8, 906, 2)
+INSERT [dbo].[Orders] ([IDOrder], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (7, CAST(N'2025-02-28T00:00:00.000' AS DateTime), CAST(N'2025-04-26T00:00:00.000' AS DateTime), 3, 9, 907, 2)
+INSERT [dbo].[Orders] ([IDOrder], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (8, CAST(N'2025-03-31T00:00:00.000' AS DateTime), CAST(N'2025-04-27T00:00:00.000' AS DateTime), 19, 10, 908, 1)
+INSERT [dbo].[Orders] ([IDOrder], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (9, CAST(N'2025-04-02T00:00:00.000' AS DateTime), CAST(N'2025-04-28T00:00:00.000' AS DateTime), 5, 9, 909, 1)
+INSERT [dbo].[Orders] ([IDOrder], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (10, CAST(N'2025-04-03T00:00:00.000' AS DateTime), CAST(N'2025-04-29T00:00:00.000' AS DateTime), 19, 10, 910, 1)
+GO
+INSERT [dbo].[Products] ([Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (N'2G3280', N'Деревянный игровой набор JUNION Стройплощадка "Кран-Паркс" с подъёмным, строительным краном и машинками, 18 предметов, подвижные элементы', N'шт.', 1624, 5, 3, 1, 9, 20, N'Игровой набор «Стройплощадка Кран-Паркс Junion» — это большая игрушечная парковка с деревянными машинками и настоящим подъёмным краном, придуманная в Яндексе настоящими родителями.', N'8.jpg')
+INSERT [dbo].[Products] ([Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (N'3L7RCZ', N'Игровой набор с деревянными машинками Стройплощадка Кран-Паркс, Junion', N'шт.', 7400, 3, 3, 1, 15, 0, N'Игровой набор «Стройплощадка Кран-Паркс Junion» — это большая игрушечная парковка с деревянными машинками и настоящим подъёмным краном, придуманная в Яндексе настоящими родителями.', N'6.jpg')
+INSERT [dbo].[Products] ([Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (N'3XBOTN', N'Игровой набор Hot Wheels Action Loop Cyclone Challenge Track, с машинкой и удобным хранением, HTK16', N'шт.', 3426, 3, 2, 1, 10, 21, N'Игровой набор Hot Wheels Action Loop Cyclone Challenge Track - это уникальная игра, которая позволит вам испытать себя и своих друзей в скорости и ловкости. Этот набор состоит из металлической дорожки с циклоном, которая создает потрясающий эффект и добавляет дополнительную сложность в игру.', N'5.jpg')
+INSERT [dbo].[Products] ([Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (N'BPV4MM', N'Конструктор Гарри Поттер Сова Букля 630 деталей совместим с lego harry potter, лего совместимый)', N'шт.', 771, 2, 1, 2, 15, 26, N'Коллекционная модель Букля состоит из множества потрясающих элементов, а также специального механизма внутри. С его помощью можно плавно поднимать-опускать крылья птицы.', N'2.jpg')
+INSERT [dbo].[Products] ([Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (N'F895RB', N'Машинка игрушка диско шар светящаяся музыкальная', N'шт.', 368, 3, 1, 4, 6, 7, N'Светящаяся музыкальная машина с диско шаром переливается разными цветами, играет ритмичные мелодии, объезжает препятствия и крутится, поэтому с ней точно не будет скучно.', N'4.jpg')
+INSERT [dbo].[Products] ([Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (N'JVL42J', N'Музыкальные инструменты для детей, ксилофон, барабаны, развивающие игрушки, игрушки для детей', N'шт.', 2750, 2, 2, 3, 15, 0, N'Откройте мир музыки для вашего ребенка с этой уникальной игрушкой! Это многофункциональное музыкальное чудо объединяет в себе всё, что нужно для творческого развития.', N'3.jpg')
+INSERT [dbo].[Products] ([Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (N'MIO8YV', N'Музыкальная игрушка интерактивная Пульт, детский прорезыватель для малышей', N'шт.', 305, 5, 2, 3, 9, 31, N'Музыкальная игрушка интерактивная Пульт, детский прорезыватель для малышей', N'9.jpg')
+INSERT [dbo].[Products] ([Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (N'PMEZMH', N'Детский игровой набор машинок Щенячий патруль / Dogs mini . 9 героев + 9 инерфионных машинок', N'шт.', 1414, 1, 1, 1, 22, 50, N'Детский набор машинок с героями мультсериала «Щенячий патруль» подойдет как для мальчиков, так и для девочек. В детский набор входит 9 фигурок щенков спасателей. ', N'1.jpg')
+INSERT [dbo].[Products] ([Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (N'S72AM3', N'Синтезатор детский с микрофоном 61 клавиша', N'шт.', 1749, 4, 3, 3, 10, 35, N'Откройте для ребенка дверь в мир музыки с детским синтезатором! Этот компактный инструмент с микрофоном станет верным другом для юных музыкантов, помогая им развивать творческий потенциал и получать удовольствие от игры.', N'7.jpg')
+INSERT [dbo].[Products] ([Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (N'UER2QD', N'Большой набор опытов и экспериментов для детей 14 в 1', N'шт.', 2506, 5, 2, 1, 8, 27, N'Большой набор опытов и экспериментов для детей 14 в 1', N'10.jpg')
+GO
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (1, 420151, N' г. Лесной', N' ул. Вишневая', 32)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (2, 125061, N' г. Лесной', N' ул. Подгорная', 8)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (3, 630370, N' г. Лесной', N' ул. Шоссейная', 24)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (4, 400562, N' г. Лесной', N' ул. Зеленая', 32)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (5, 614510, N' г. Лесной', N' ул. Маяковского', 47)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (6, 410542, N' г. Лесной', N' ул. Светлая', 46)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (7, 620839, N' г. Лесной', N' ул. Цветочная', 8)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (8, 443890, N' г. Лесной', N' ул. Коммунистическая', 1)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (9, 603379, N' г. Лесной', N' ул. Спортивная', 46)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (10, 603721, N' г. Лесной', N' ул. Гоголя', 41)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (11, 410172, N' г. Лесной', N' ул. Северная', 13)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (12, 614611, N' г. Лесной', N' ул. Молодежная', 50)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (13, 454311, N' г.Лесной', N' ул. Новая', 19)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (14, 660007, N' г.Лесной', N' ул. Октябрьская', 19)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (15, 603036, N' г. Лесной', N' ул. Садовая', 4)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (16, 394060, N' г.Лесной', N' ул. Фрунзе', 43)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (17, 410661, N' г. Лесной', N' ул. Школьная', 50)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (18, 625590, N' г. Лесной', N' ул. Коммунистическая', 20)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (19, 625683, N' г. Лесной', N' ул. 8 Марта', NULL)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (20, 450983, N' г.Лесной', N' ул. Комсомольская', 26)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (21, 394782, N' г. Лесной', N' ул. Чехова', 3)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (22, 603002, N' г. Лесной', N' ул. Дзержинского', 28)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (23, 450558, N' г. Лесной', N' ул. Набережная', 30)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (24, 344288, N' г. Лесной', N' ул. Чехова', 1)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (25, 614164, N' г.Лесной', N'  ул. Степная', 30)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (26, 394242, N' г. Лесной', N' ул. Коммунистическая', 43)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (27, 660540, N' г. Лесной', N' ул. Солнечная', 25)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (28, 125837, N' г. Лесной', N' ул. Шоссейная', 40)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (29, 125703, N' г. Лесной', N' ул. Партизанская', 49)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (30, 625283, N' г. Лесной', N' ул. Победы', 46)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (31, 614753, N' г. Лесной', N' ул. Полевая', 35)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (32, 426030, N' г. Лесной', N' ул. Маяковского', 44)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (33, 450375, N' г. Лесной', N' ул. Клубная', 44)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (34, 625560, N' г. Лесной', N' ул. Некрасова', 12)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (35, 630201, N' г. Лесной', N' ул. Комсомольская', 17)
+INSERT [dbo].[PVZ] ([ID], [Index], [City], [Street], [Home]) VALUES (36, 190949, N' г. Лесной', N' ул. Мичурина', 26)
+GO
+INSERT [dbo].[Roles] ([ID], [Name]) VALUES (1, N'Администратор')
+INSERT [dbo].[Roles] ([ID], [Name]) VALUES (2, N'Менеджер')
+INSERT [dbo].[Roles] ([ID], [Name]) VALUES (3, N'Авторизированный клиент')
+GO
+INSERT [dbo].[Status] ([ID], [StatusOrder]) VALUES (1, N'Новый ')
+INSERT [dbo].[Status] ([ID], [StatusOrder]) VALUES (2, N'Завершен')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (1, N'Pikeshop')
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (2, N'Playbig')
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (3, N'Knauf')
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (4, N'CHILITOY')
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (5, N'Vinylon')
+GO
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (1, 1, N'Ворсин Петр Евгеньевич', N'94d5ous@gmail.com', N'uzWC67')
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (2, 1, N'Старикова Елена Павловна', N'uth4iz@mail.com', N'2L6KZG')
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (3, 1, N'Одинцов Серафим Артёмович', N'yzls62@outlook.com', N'JlFRCZ')
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (4, 2, N'Михайлюк Анна Вячеславовна', N'1diph5e@tutanota.com', N'8ntwUp')
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (5, 2, N'Ситдикова Елена Анатольевна', N'tjde7c@yahoo.com', N'YOyhfR')
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (6, 2, N'Никифорова Весения Николаевна', N'wpmrc3do@tutanota.com', N'RSbvHv')
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (7, 3, N'Степанов Михаил Артёмович', N'5d4zbu@tutanota.com', N'rwVDh9')
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (8, 3, N'Ворсин Петр Евгеньевич', N'ptec8ym@yahoo.com', N'LdNyos')
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (9, 3, N'Старикова Елена Павловна', N'1qz4kw@mail.com', N'gynQMT')
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (10, 3, N'Сазонов Руслан Германович', N'4np6se@mail.com', N'AtnDjr')
+GO
+ALTER TABLE [dbo].[OrderProduct]  WITH CHECK ADD  CONSTRAINT [FK_OrderProduct_Orders] FOREIGN KEY([IDOrder])
+REFERENCES [dbo].[Orders] ([IDOrder])
+GO
+ALTER TABLE [dbo].[OrderProduct] CHECK CONSTRAINT [FK_OrderProduct_Orders]
+GO
+ALTER TABLE [dbo].[OrderProduct]  WITH CHECK ADD  CONSTRAINT [FK_OrderProduct_Products] FOREIGN KEY([Artikul])
+REFERENCES [dbo].[Products] ([Artikul])
+GO
+ALTER TABLE [dbo].[OrderProduct] CHECK CONSTRAINT [FK_OrderProduct_Products]
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_PVZ] FOREIGN KEY([AddressPoint])
+REFERENCES [dbo].[PVZ] ([ID])
+GO
+ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_PVZ]
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_Status] FOREIGN KEY([IDStatus])
+REFERENCES [dbo].[Status] ([ID])
+GO
+ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_Status]
+GO
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_Users] FOREIGN KEY([IDUsers])
+REFERENCES [dbo].[Users] ([ID])
+GO
+ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_Users]
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_Category] FOREIGN KEY([IDGategori])
+REFERENCES [dbo].[Category] ([ID])
+GO
+ALTER TABLE [dbo].[Products] CHECK CONSTRAINT [FK_Products_Category]
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_Manufacturers] FOREIGN KEY([IDManufacturers])
+REFERENCES [dbo].[Manufacturers] ([ID])
+GO
+ALTER TABLE [dbo].[Products] CHECK CONSTRAINT [FK_Products_Manufacturers]
+GO
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_Suppliers] FOREIGN KEY([IDSuppliers])
+REFERENCES [dbo].[Suppliers] ([ID])
+GO
+ALTER TABLE [dbo].[Products] CHECK CONSTRAINT [FK_Products_Suppliers]
+GO
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD  CONSTRAINT [FK_Users_Roles] FOREIGN KEY([IDRoles])
+REFERENCES [dbo].[Roles] ([ID])
+GO
+ALTER TABLE [dbo].[Users] CHECK CONSTRAINT [FK_Users_Roles]
+GO
