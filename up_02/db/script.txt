@@ -1,60 +1,43 @@
-﻿--CREATE DATABASE [BuildingSupplyStore]
-USE [BuildingSupplyStore]
+﻿--CREATE DATABASE [DemoStroy]
+﻿USE [DemoStroy]
 GO
-/****** Object:  Table [dbo].[Address]    Script Date: 13.11.2026 14:59:15 ******/
+/****** Object:  Table [dbo].[Category]    Script Date: 10.12.2026 2:59:33 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-CREATE TABLE [dbo].[Address](
+CREATE TABLE [dbo].[Category](
 	[ID] [int] NOT NULL,
-	[Index] [int] NOT NULL,
-	[City] [nvarchar](255) NOT NULL,
-	[Street] [nvarchar](255) NOT NULL,
-	[HouseNumber] [int] NULL,
- CONSTRAINT [PK_Address] PRIMARY KEY CLUSTERED 
+	[CategoryTovara] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_Category] PRIMARY KEY CLUSTERED 
 (
 	[ID] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Gategori]    Script Date: 13.11.2026 14:59:15 ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[Gategori](
-	[ID] [int] NOT NULL,
-	[Name] [nvarchar](255) NOT NULL,
- CONSTRAINT [PK_Gategori] PRIMARY KEY CLUSTERED 
-(
-	[ID] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-/****** Object:  Table [dbo].[Manufacturers]    Script Date: 13.11.2026 14:59:15 ******/
+/****** Object:  Table [dbo].[Manufacturers]    Script Date: 10.12.2026 2:59:33 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[Manufacturers](
 	[ID] [int] NOT NULL,
-	[Name] [nvarchar](255) NOT NULL,
+	[Manufacturer] [nvarchar](255) NOT NULL,
  CONSTRAINT [PK_Manufacturers] PRIMARY KEY CLUSTERED 
 (
 	[ID] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[OrderProduct]    Script Date: 13.11.2026 14:59:15 ******/
+/****** Object:  Table [dbo].[OrderProduct]    Script Date: 10.12.2026 2:59:33 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[OrderProduct](
-	[ID] [int] NOT NULL,
-	[NumberZakaza] [int] NOT NULL,
-	[Artickle] [nvarchar](255) NOT NULL,
+	[ID] [int] IDENTITY(1,1) NOT NULL,
+	[IDOrder] [int] NOT NULL,
+	[IDProduct] [int] NOT NULL,
 	[Quantity] [int] NOT NULL,
  CONSTRAINT [PK_OrderProduct] PRIMARY KEY CLUSTERED 
 (
@@ -62,49 +45,65 @@ CREATE TABLE [dbo].[OrderProduct](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Orders]    Script Date: 13.11.2026 14:59:15 ******/
+/****** Object:  Table [dbo].[Orders]    Script Date: 10.12.2026 2:59:33 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[Orders](
-	[NumberZakaza] [int] NOT NULL,
-	[DataZakaza] [datetime] NOT NULL,
-	[DataDostavki] [datetime] NOT NULL,
-	[Adress] [int] NOT NULL,
-	[IDUser] [int] NOT NULL,
-	[Cod] [int] NOT NULL,
-	[StatusID] [int] NOT NULL,
+	[IDOrder] [int] IDENTITY(1,1) NOT NULL,
+	[Artikul] [nvarchar](100) NULL,
+	[OrderDate] [datetime] NOT NULL,
+	[DeliveryDate] [datetime] NOT NULL,
+	[AddressPoint] [int] NOT NULL,
+	[IDUsers] [int] NOT NULL,
+	[Kod] [int] NULL,
+	[IDStatus] [int] NOT NULL,
  CONSTRAINT [PK_Orders] PRIMARY KEY CLUSTERED 
 (
-	[NumberZakaza] ASC
+	[IDOrder] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Products]    Script Date: 13.11.2026 14:59:15 ******/
+/****** Object:  Table [dbo].[Products]    Script Date: 10.12.2026 2:59:33 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[Products](
-	[Artickle] [nvarchar](255) NOT NULL,
+	[IDProduct] [int] IDENTITY(1,1) NOT NULL,
+	[Artikul] [nvarchar](255) NULL,
 	[Name] [nvarchar](255) NOT NULL,
 	[Unit] [nvarchar](255) NOT NULL,
-	[Price] [int] NOT NULL,
-	[IDSupplier] [int] NOT NULL,
-	[IDManufacturer] [int] NOT NULL,
-	[IDCategory] [int] NOT NULL,
-	[Discount] [int] NOT NULL,
-	[QuantityStock] [int] NOT NULL,
-	[Description] [nvarchar](255) NULL,
+	[Price] [float] NOT NULL,
+	[IDSuppliers] [int] NOT NULL,
+	[IDManufacturers] [int] NOT NULL,
+	[IDGategori] [int] NOT NULL,
+	[Discount] [float] NOT NULL,
+	[Quantity] [int] NOT NULL,
+	[Description] [nvarchar](max) NULL,
 	[Image] [nvarchar](255) NULL,
  CONSTRAINT [PK_Products] PRIMARY KEY CLUSTERED 
 (
-	[Artickle] ASC
+	[IDProduct] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[PVZ]    Script Date: 10.12.2026 2:59:33 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[PVZ](
+	[ID] [int] NOT NULL,
+	[Address] [nvarchar](255) NOT NULL,
+ CONSTRAINT [PK_PVZ] PRIMARY KEY CLUSTERED 
+(
+	[ID] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Roles]    Script Date: 13.11.2026 14:59:15 ******/
+/****** Object:  Table [dbo].[Roles]    Script Date: 10.12.2026 2:59:33 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -118,252 +117,404 @@ CREATE TABLE [dbo].[Roles](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Status]    Script Date: 13.11.2026 14:59:15 ******/
+/****** Object:  Table [dbo].[Status]    Script Date: 10.12.2026 2:59:33 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[Status](
 	[ID] [int] NOT NULL,
-	[Name] [nvarchar](255) NOT NULL,
+	[StatusOrder] [nvarchar](255) NOT NULL,
  CONSTRAINT [PK_Status] PRIMARY KEY CLUSTERED 
 (
 	[ID] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Suppliers]    Script Date: 13.11.2026 14:59:15 ******/
+/****** Object:  Table [dbo].[Suppliers]    Script Date: 10.12.2026 2:59:33 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[Suppliers](
 	[ID] [int] NOT NULL,
-	[Name] [nvarchar](255) NOT NULL,
+	[Supplier] [nvarchar](255) NOT NULL,
  CONSTRAINT [PK_Suppliers] PRIMARY KEY CLUSTERED 
 (
 	[ID] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Users]    Script Date: 13.11.2026 14:59:15 ******/
+/****** Object:  Table [dbo].[Users]    Script Date: 10.12.2026 2:59:33 ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[Users](
 	[ID] [int] NOT NULL,
-	[IDRole] [int] NOT NULL,
-	[FIO] [nvarchar](255) NOT NULL,
-	[Login] [nvarchar](255) NOT NULL,
-	[Password] [nvarchar](255) NOT NULL,
+	[IDRoles] [int] NULL,
+	[FIO] [nvarchar](255) NULL,
+	[Login] [nvarchar](255) NULL,
+	[Password] [nvarchar](255) NULL,
  CONSTRAINT [PK_Users] PRIMARY KEY CLUSTERED 
 (
 	[ID] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (1, 420151, N' г. Лесной', N' ул. Вишневая', 32)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (2, 125061, N' г. Лесной', N' ул. Подгорная', 8)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (3, 630370, N' г. Лесной', N' ул. Шоссейная', 24)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (4, 400562, N' г. Лесной', N' ул. Зеленая', 32)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (5, 614510, N' г. Лесной', N' ул. Маяковского', 47)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (6, 410542, N' г. Лесной', N' ул. Светлая', 46)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (7, 620839, N' г. Лесной', N' ул. Цветочная', 8)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (8, 443890, N' г. Лесной', N' ул. Коммунистическая', 1)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (9, 603379, N' г. Лесной', N' ул. Спортивная', 46)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (10, 603721, N' г. Лесной', N' ул. Гоголя', 41)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (11, 410172, N' г. Лесной', N' ул. Северная', 13)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (12, 614611, N' г. Лесной', N' ул. Молодежная', 50)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (13, 454311, N' г.Лесной', N' ул. Новая', 19)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (14, 660007, N' г.Лесной', N' ул. Октябрьская', 19)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (15, 603036, N' г. Лесной', N' ул. Садовая', 4)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (16, 394060, N' г.Лесной', N' ул. Фрунзе', 43)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (17, 410661, N' г. Лесной', N' ул. Школьная', 50)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (18, 625590, N' г. Лесной', N' ул. Коммунистическая', 20)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (19, 625683, N' г. Лесной', N' ул. 8 Марта', NULL)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (20, 450983, N' г.Лесной', N' ул. Комсомольская', 26)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (21, 394782, N' г. Лесной', N' ул. Чехова', 3)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (22, 603002, N' г. Лесной', N' ул. Дзержинского', 28)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (23, 450558, N' г. Лесной', N' ул. Набережная', 30)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (24, 344288, N' г. Лесной', N' ул. Чехова', 1)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (25, 614164, N' г.Лесной', N'  ул. Степная', 30)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (26, 394242, N' г. Лесной', N' ул. Коммунистическая', 43)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (27, 660540, N' г. Лесной', N' ул. Солнечная', 25)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (28, 125837, N' г. Лесной', N' ул. Шоссейная', 40)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (29, 125703, N' г. Лесной', N' ул. Партизанская', 49)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (30, 625283, N' г. Лесной', N' ул. Победы', 46)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (31, 614753, N' г. Лесной', N' ул. Полевая', 35)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (32, 426030, N' г. Лесной', N' ул. Маяковского', 44)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (33, 450375, N' г. Лесной', N' ул. Клубная', 44)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (34, 625560, N' г. Лесной', N' ул. Некрасова', 12)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (35, 630201, N' г. Лесной', N' ул. Комсомольская', 17)
-INSERT [dbo].[Address] ([ID], [Index], [City], [Street], [HouseNumber]) VALUES (36, 190949, N' г. Лесной', N' ул. Мичурина', 26)
+INSERT [dbo].[Category] ([ID], [CategoryTovara]) VALUES (1, N'Общестроительные материалы')
 GO
-INSERT [dbo].[Gategori] ([ID], [Name]) VALUES (1, N'Общестроительные материалы')
-INSERT [dbo].[Gategori] ([ID], [Name]) VALUES (2, N'Стеновые и фасадные материалы')
-INSERT [dbo].[Gategori] ([ID], [Name]) VALUES (3, N'Сухие строительные смеси и гидроизоляция')
-INSERT [dbo].[Gategori] ([ID], [Name]) VALUES (4, N'Ручной инструмент')
-INSERT [dbo].[Gategori] ([ID], [Name]) VALUES (5, N'Защита лица, глаз, головы')
+INSERT [dbo].[Category] ([ID], [CategoryTovara]) VALUES (2, N'Стеновые и фасадные материалы')
 GO
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (1, N'М500')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (2, N'Изостронг')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (3, N'Knauf')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (4, N'MixMaster')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (5, N'ЛСР')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (6, N'ВОЛМА')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (7, N'Vinylon')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (8, N'Павловский завод ')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (9, N'Weber')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (10, N'Hesler')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (11, N'Armero')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (12, N'Wenzo Roma')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (13, N'KILIMGRIN')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (14, N'Исток')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (15, N'RUIZ')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (16, N'Husqvarna')
-INSERT [dbo].[Manufacturers] ([ID], [Name]) VALUES (17, N'Delta')
+INSERT [dbo].[Category] ([ID], [CategoryTovara]) VALUES (3, N'Сухие строительные смеси и гидроизоляция')
 GO
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (1, 1, N'PMEZMH', 2)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (2, 1, N'BPV4MM', 2)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (3, 2, N'JVL42J', 1)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (4, 2, N'F895RB', 1)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (5, 3, N'3XBOTN', 10)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (6, 3, N'3L7RCZ', 10)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (7, 4, N'S72AM3', 5)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (8, 4, N'2G3280', 4)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (9, 5, N'MIO8YV', 2)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (10, 5, N'UER2QD', 2)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (11, 6, N'ZR70B4', 1)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (12, 6, N'LPDDM4', 1)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (13, 7, N'LQ48MW', 10)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (14, 7, N'O43COU', 10)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (15, 8, N'M26EXW', 5)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (16, 8, N'K0YACK', 4)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (17, 9, N'ASPXSG', 5)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (18, 9, N'ZKQ5FF', 1)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (19, 10, N'4WZEOT', 5)
-INSERT [dbo].[OrderProduct] ([ID], [NumberZakaza], [Artickle], [Quantity]) VALUES (20, 10, N'4JR1HN', 5)
+INSERT [dbo].[Category] ([ID], [CategoryTovara]) VALUES (4, N'Ручной инструмент')
 GO
-INSERT [dbo].[Orders] ([NumberZakaza], [DataZakaza], [DataDostavki], [Adress], [IDUser], [Cod], [StatusID]) VALUES (1, CAST(N'2025-02-27T00:00:00.000' AS DateTime), CAST(N'2025-04-20T00:00:00.000' AS DateTime), 1, 7, 901, 2)
-INSERT [dbo].[Orders] ([NumberZakaza], [DataZakaza], [DataDostavki], [Adress], [IDUser], [Cod], [StatusID]) VALUES (2, CAST(N'2024-09-28T00:00:00.000' AS DateTime), CAST(N'2025-04-21T00:00:00.000' AS DateTime), 11, 8, 902, 2)
-INSERT [dbo].[Orders] ([NumberZakaza], [DataZakaza], [DataDostavki], [Adress], [IDUser], [Cod], [StatusID]) VALUES (3, CAST(N'2025-03-21T00:00:00.000' AS DateTime), CAST(N'2025-04-22T00:00:00.000' AS DateTime), 2, 9, 903, 2)
-INSERT [dbo].[Orders] ([NumberZakaza], [DataZakaza], [DataDostavki], [Adress], [IDUser], [Cod], [StatusID]) VALUES (4, CAST(N'2025-02-20T00:00:00.000' AS DateTime), CAST(N'2025-04-23T00:00:00.000' AS DateTime), 11, 10, 904, 2)
-INSERT [dbo].[Orders] ([NumberZakaza], [DataZakaza], [DataDostavki], [Adress], [IDUser], [Cod], [StatusID]) VALUES (5, CAST(N'2025-03-17T00:00:00.000' AS DateTime), CAST(N'2025-04-24T00:00:00.000' AS DateTime), 2, 7, 905, 2)
-INSERT [dbo].[Orders] ([NumberZakaza], [DataZakaza], [DataDostavki], [Adress], [IDUser], [Cod], [StatusID]) VALUES (6, CAST(N'2025-03-01T00:00:00.000' AS DateTime), CAST(N'2025-04-25T00:00:00.000' AS DateTime), 15, 8, 906, 2)
-INSERT [dbo].[Orders] ([NumberZakaza], [DataZakaza], [DataDostavki], [Adress], [IDUser], [Cod], [StatusID]) VALUES (7, CAST(N'2025-02-28T00:00:00.000' AS DateTime), CAST(N'2025-04-26T00:00:00.000' AS DateTime), 3, 9, 907, 2)
-INSERT [dbo].[Orders] ([NumberZakaza], [DataZakaza], [DataDostavki], [Adress], [IDUser], [Cod], [StatusID]) VALUES (8, CAST(N'2025-03-31T00:00:00.000' AS DateTime), CAST(N'2025-04-27T00:00:00.000' AS DateTime), 19, 10, 908, 1)
-INSERT [dbo].[Orders] ([NumberZakaza], [DataZakaza], [DataDostavki], [Adress], [IDUser], [Cod], [StatusID]) VALUES (9, CAST(N'2025-04-02T00:00:00.000' AS DateTime), CAST(N'2025-04-28T00:00:00.000' AS DateTime), 5, 9, 909, 1)
-INSERT [dbo].[Orders] ([NumberZakaza], [DataZakaza], [DataDostavki], [Adress], [IDUser], [Cod], [StatusID]) VALUES (10, CAST(N'2025-04-03T00:00:00.000' AS DateTime), CAST(N'2025-04-29T00:00:00.000' AS DateTime), 19, 10, 910, 1)
+INSERT [dbo].[Category] ([ID], [CategoryTovara]) VALUES (5, N'Защита лица, глаз, головы')
 GO
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'0YGHZ7', N'Очки защитные ', N'шт.', 700, 16, 16, 5, 9, 36, N'Очки защитные Husqvarna Clear (5449638-01) открытые с прозрачными линзами', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'2G3280', N'Угол наружный', N'шт.', 795, 7, 7, 2, 9, 20, N'Угол наружный Vinylon 3050 мм серо-голубой', N'2G3280.jpg')
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'3L7RCZ', N'Газобетон', N'шт.', 7400, 5, 5, 2, 2, 20, N'Газобетон ЛСР 100х250х625 мм D400', N'3L7RCZ.jpg')
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'3XBOTN', N'Керамзит фракция', N'шт.', 110, 4, 4, 1, 5, 21, N'Керамзит фракция 10-20 мм 0,05 куб.м', N'3XBOTN.jpg')
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'4JR1HN', N'Шпатель', N'шт.', 26, 10, 10, 4, 6, 7, N'Шпатель малярный 100 мм с пластиковой ручкой', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'4WZEOT', N'Лезвие для ножа ', N'шт.', 110, 11, 11, 4, 6, 17, N'Лезвие для ножа Armero 18 мм прямое (10 шт.)', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'61PGH3', N'Очки защитные', N'шт.', 184, 13, 13, 5, 6, 25, N'Очки защитные Delta Plus KILIMANDJARO (KILIMGRIN) открытые с прозрачными линзами', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'81F1WG', N'Каска защитная', N'шт.', 1500, 17, 17, 5, 2, 13, N'Каска защитная Delta Plus BASEBALL DIAMOND V UP (DIAM5UPBCFLBS) белая', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'83M5ME', N'Кисть', N'шт.', 122, 11, 11, 4, 9, 26, N'Кисть плоская смешанная щетина 100х12 мм для красок и антисептиков на водной основе', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'ASPXSG', N'Ровнитель', N'шт.', 711, 9, 9, 3, 10, 20, N'Ровнитель (наливной пол) финишный Weber.vetonit 4100 самовыравнивающийся высокопрочный 20 кг', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'BPV4MM', N'Пленка техническая', N'шт.', 8, 2, 2, 1, 8, 2, N'Пленка техническая полиэтиленовая Изостронг 60 мк 3 м рукав 1,5 м, пог.м', N'BPV4MM.jpg')
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'EQ6RKO', N'Подшлемник', N'шт.', 36, 16, 16, 5, 17, 22, N'Подшлемник для каски одноразовый', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'F895RB', N'Песок строительный', N'шт.', 102, 3, 3, 1, 6, 7, N'Песок строительный 50 кг', N'F895RB.jpg')
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'GN6ICZ', N'Каска защитная ', N'шт.', 154, 14, 14, 5, 15, 8, N'Каска защитная Исток (КАС001О) оранжевая', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'I6MH89', N'Валик', N'шт.', 326, 12, 12, 4, 12, 3, N'Валик Wenzo Roma полиакрил 250 мм ворс 18 мм для красок грунтов и антисептиков на водной основе с рукояткой', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'JVL42J', N'Пленка техническая', N'шт.', 13, 2, 2, 1, 4, 34, N'Пленка техническая полиэтиленовая Изостронг 100 мк 3 м рукав 1,5 м, пог.м', N'JVL42J.jpg')
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'K0YACK', N'Смесь цементно-песчаная', N'шт.', 160, 4, 4, 3, 8, 19, N'Смесь цементно-песчаная (ЦПС) 300 по ТУ MixMaster Универсал 25 кг', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'LPDDM4', N'Штукатурка гипсовая', N'шт.', 500, 3, 3, 3, 6, 38, N'Штукатурка гипсовая Knauf Ротбанд 30 кг', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'LQ48MW', N'Штукатурка гипсовая', N'шт.', 462, 9, 9, 3, 6, 33, N'Штукатурка гипсовая Knauf МП-75 машинная 30 кг', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'M26EXW', N'Клей для плитки, керамогранита и камня', N'шт.', 340, 3, 3, 3, 8, 0, N'Клей для плитки, керамогранита и камня Крепс Усиленный серый (класс С1) 25 кг', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'MIO8YV', N'Кирпич', N'шт.', 30, 6, 6, 2, 9, 31, N'Кирпич рядовой Боровичи полнотелый М150 250х120х65 мм 1NF', N'MIO8YV.jpg')
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'O43COU', N'Шпаклевка', N'шт.', 750, 6, 6, 3, 1, 16, N'Шпаклевка полимерная Weber.vetonit LR + для сухих помещений белая 20 кг', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'PMEZMH', N'Цемент', N'шт.', 440, 1, 1, 1, 8, 34, N'Цемент Евроцемент М500 Д0 ЦЕМ I 42,5 50 кг', N'PMEZMH.jpg')
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'QHNOKR', N'Маска защитная', N'шт.', 251, 14, 14, 5, 2, 22, N'Маска защитная Исток (ЩИТ001) ударопрочная и термостойкая', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'S72AM3', N'Пазогребневая плита ', N'шт.', 500, 6, 6, 2, 5, 35, N'Пазогребневая плита ВОЛМА Гидро 667х500х80 мм полнотелая', N'S72AM3.jpg')
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'UER2QD', N'Скоба для пазогребневой плиты', N'шт.', 25, 3, 3, 2, 8, 27, N'Скоба для пазогребневой плиты Knauf С1 120х100 мм', N'UER2QD.jpg')
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'Z3LO0U', N'Очки защитные ', N'шт.', 228, 15, 15, 5, 9, 11, N'Очки защитные Delta Plus RUIZ (RUIZ1VI) закрытые с прозрачными линзами', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'Z3XFSP', N'Нож строительный ', N'шт.', 63, 10, 10, 4, 8, 5, N'Нож строительный Hesler 18 мм с ломающимся лезвием пластиковый корпус', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'ZKQ5FF', N'Лезвие для ножа ', N'шт.', 65, 10, 10, 4, 6, 6, N'Лезвие для ножа Hesler 18 мм прямое (10 шт.)', NULL)
-INSERT [dbo].[Products] ([Artickle], [Name], [Unit], [Price], [IDSupplier], [IDManufacturer], [IDCategory], [Discount], [QuantityStock], [Description], [Image]) VALUES (N'ZR70B4', N'Кирпич', N'шт.', 16, 8, 8, 2, 3, 0, N'Кирпич рядовой силикатный Павловский завод полнотелый М200 250х120х65 мм 1NF', NULL)
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (1, N'М500')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (2, N'Изостронг')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (3, N'Knauf')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (4, N'MixMaster')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (5, N'ЛСР')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (6, N'ВОЛМА')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (7, N'Vinylon')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (8, N'Павловский завод ')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (9, N'Weber')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (10, N'Hesler')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (11, N'Armero')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (12, N'Wenzo Roma')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (13, N'KILIMGRIN')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (14, N'Исток')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (15, N'RUIZ')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (16, N'Husqvarna')
+GO
+INSERT [dbo].[Manufacturers] ([ID], [Manufacturer]) VALUES (17, N'Delta')
+GO
+SET IDENTITY_INSERT [dbo].[OrderProduct] ON 
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (1, 1, 1, 2)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (2, 2, 3, 1)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (3, 3, 5, 10)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (4, 4, 7, 5)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (5, 5, 9, 2)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (6, 6, 11, 1)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (7, 7, 13, 10)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (8, 8, 15, 5)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (9, 9, 17, 5)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (10, 10, 19, 5)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (11, 1, 2, 2)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (12, 2, 4, 1)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (13, 3, 6, 10)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (14, 4, 8, 4)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (15, 5, 10, 2)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (16, 6, 12, 1)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (17, 7, 14, 10)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (18, 8, 16, 4)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (19, 9, 18, 1)
+GO
+INSERT [dbo].[OrderProduct] ([ID], [IDOrder], [IDProduct], [Quantity]) VALUES (20, 10, 20, 5)
+GO
+SET IDENTITY_INSERT [dbo].[OrderProduct] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Orders] ON 
+GO
+INSERT [dbo].[Orders] ([IDOrder], [Artikul], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (1, N'PMEZMH, 2, BPV4MM, 2', CAST(N'2025-02-27T00:00:00.000' AS DateTime), CAST(N'2025-04-20T00:00:00.000' AS DateTime), 1, 7, 901, 1)
+GO
+INSERT [dbo].[Orders] ([IDOrder], [Artikul], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (2, N'JVL42J, 1, F895RB, 1', CAST(N'2024-09-28T00:00:00.000' AS DateTime), CAST(N'2025-04-21T00:00:00.000' AS DateTime), 11, 8, 902, 1)
+GO
+INSERT [dbo].[Orders] ([IDOrder], [Artikul], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (3, N'3XBOTN, 10, 3L7RCZ, 10', CAST(N'2025-03-21T00:00:00.000' AS DateTime), CAST(N'2025-04-22T00:00:00.000' AS DateTime), 2, 9, 903, 1)
+GO
+INSERT [dbo].[Orders] ([IDOrder], [Artikul], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (4, N'S72AM3, 5, 2G3280, 4', CAST(N'2025-02-20T00:00:00.000' AS DateTime), CAST(N'2025-04-23T00:00:00.000' AS DateTime), 11, 10, 904, 1)
+GO
+INSERT [dbo].[Orders] ([IDOrder], [Artikul], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (5, N'MIO8YV, 2, UER2QD, 2', CAST(N'2025-03-17T00:00:00.000' AS DateTime), CAST(N'2025-04-24T00:00:00.000' AS DateTime), 2, 7, 905, 1)
+GO
+INSERT [dbo].[Orders] ([IDOrder], [Artikul], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (6, N'ZR70B4, 1, LPDDM4, 1', CAST(N'2025-03-01T00:00:00.000' AS DateTime), CAST(N'2025-04-25T00:00:00.000' AS DateTime), 15, 8, 906, 1)
+GO
+INSERT [dbo].[Orders] ([IDOrder], [Artikul], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (7, N'LQ48MW, 10, O43COU8, 10', CAST(N'2025-02-28T00:00:00.000' AS DateTime), CAST(N'2025-04-26T00:00:00.000' AS DateTime), 3, 9, 907, 1)
+GO
+INSERT [dbo].[Orders] ([IDOrder], [Artikul], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (8, N'M26EXW, 5, K0YACK, 4', CAST(N'2025-03-31T00:00:00.000' AS DateTime), CAST(N'2025-04-27T00:00:00.000' AS DateTime), 19, 10, 908, 2)
+GO
+INSERT [dbo].[Orders] ([IDOrder], [Artikul], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (9, N'ASPXSG, 5, ZKQ5FF, 1', CAST(N'2025-04-02T00:00:00.000' AS DateTime), CAST(N'2025-04-28T00:00:00.000' AS DateTime), 5, 9, 909, 2)
+GO
+INSERT [dbo].[Orders] ([IDOrder], [Artikul], [OrderDate], [DeliveryDate], [AddressPoint], [IDUsers], [Kod], [IDStatus]) VALUES (10, N'4WZEOT, 5, 4JR1HN, 5', CAST(N'2025-04-03T00:00:00.000' AS DateTime), CAST(N'2025-04-29T00:00:00.000' AS DateTime), 19, 10, 910, 2)
+GO
+SET IDENTITY_INSERT [dbo].[Orders] OFF
+GO
+SET IDENTITY_INSERT [dbo].[Products] ON 
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (1, N'PMEZMH', N'Цемент', N'шт.', 440, 1, 1, 1, 8, 34, N'Цемент Евроцемент М500 Д0 ЦЕМ I 42,5 50 кг', N'PMEZMH.jpg')
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (2, N'BPV4MM', N'Пленка техническая', N'шт.', 8, 2, 2, 1, 8, 2, N'Пленка техническая полиэтиленовая Изостронг 60 мк 3 м рукав 1,5 м, пог.м', N'BPV4MM.jpg')
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (3, N'JVL42J', N'Пленка техническая', N'шт.', 13, 2, 2, 1, 4, 34, N'Пленка техническая полиэтиленовая Изостронг 100 мк 3 м рукав 1,5 м, пог.м', N'JVL42J.jpg')
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (4, N'F895RB', N'Песок строительный', N'шт.', 102, 3, 3, 1, 6, 7, N'Песок строительный 50 кг', N'F895RB.jpg')
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (5, N'3XBOTN', N'Керамзит фракция', N'шт.', 110, 4, 4, 1, 5, 21, N'Керамзит фракция 10-20 мм 0,05 куб.м', N'3XBOTN.jpg')
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (6, N'3L7RCZ', N'Газобетон', N'шт.', 7400, 5, 5, 2, 2, 20, N'Газобетон ЛСР 100х250х625 мм D400', N'3L7RCZ.jpg')
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (7, N'S72AM3', N'Пазогребневая плита ', N'шт.', 500, 6, 6, 2, 5, 35, N'Пазогребневая плита ВОЛМА Гидро 667х500х80 мм полнотелая', N'S72AM3.jpg')
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (8, N'2G3280', N'Угол наружный', N'шт.', 795, 7, 7, 2, 9, 20, N'Угол наружный Vinylon 3050 мм серо-голубой', N'2G3280.jpg')
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (9, N'MIO8YV', N'Кирпич', N'шт.', 30, 6, 6, 2, 9, 31, N'Кирпич рядовой Боровичи полнотелый М150 250х120х65 мм 1NF', N'MIO8YV.jpg')
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (10, N'UER2QD', N'Скоба для пазогребневой плиты', N'шт.', 25, 3, 3, 2, 8, 27, N'Скоба для пазогребневой плиты Knauf С1 120х100 мм', N'UER2QD.jpg')
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (11, N'ZR70B4', N'Кирпич', N'шт.', 16, 8, 8, 2, 3, 0, N'Кирпич рядовой силикатный Павловский завод полнотелый М200 250х120х65 мм 1NF', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (12, N'LPDDM4', N'Штукатурка гипсовая', N'шт.', 500, 3, 3, 3, 6, 38, N'Штукатурка гипсовая Knauf Ротбанд 30 кг', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (13, N'LQ48MW', N'Штукатурка гипсовая', N'шт.', 462, 9, 9, 3, 6, 33, N'Штукатурка гипсовая Knauf МП-75 машинная 30 кг', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (14, N'O43COU', N'Шпаклевка', N'шт.', 750, 6, 6, 3, 1, 16, N'Шпаклевка полимерная Weber.vetonit LR + для сухих помещений белая 20 кг', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (15, N'M26EXW', N'Клей для плитки, керамогранита и камня', N'шт.', 340, 3, 3, 3, 8, 0, N'Клей для плитки, керамогранита и камня Крепс Усиленный серый (класс С1) 25 кг', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (16, N'K0YACK', N'Смесь цементно-песчаная', N'шт.', 160, 4, 4, 3, 8, 19, N'Смесь цементно-песчаная (ЦПС) 300 по ТУ MixMaster Универсал 25 кг', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (17, N'ASPXSG', N'Ровнитель', N'шт.', 711, 9, 9, 3, 10, 20, N'Ровнитель (наливной пол) финишный Weber.vetonit 4100 самовыравнивающийся высокопрочный 20 кг', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (18, N'ZKQ5FF', N'Лезвие для ножа ', N'шт.', 65, 10, 10, 4, 6, 6, N'Лезвие для ножа Hesler 18 мм прямое (10 шт.)', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (19, N'4WZEOT', N'Лезвие для ножа ', N'шт.', 110, 11, 11, 4, 6, 17, N'Лезвие для ножа Armero 18 мм прямое (10 шт.)', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (20, N'4JR1HN', N'Шпатель', N'шт.', 26, 10, 10, 4, 6, 7, N'Шпатель малярный 100 мм с пластиковой ручкой', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (21, N'Z3XFSP', N'Нож строительный ', N'шт.', 63, 10, 10, 4, 8, 5, N'Нож строительный Hesler 18 мм с ломающимся лезвием пластиковый корпус', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (22, N'I6MH89', N'Валик', N'шт.', 326, 12, 12, 4, 12, 3, N'Валик Wenzo Roma полиакрил 250 мм ворс 18 мм для красок грунтов и антисептиков на водной основе с рукояткой', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (23, N'83M5ME', N'Кисть', N'шт.', 122, 11, 11, 4, 9, 26, N'Кисть плоская смешанная щетина 100х12 мм для красок и антисептиков на водной основе', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (24, N'61PGH3', N'Очки защитные', N'шт.', 184, 13, 13, 5, 6, 25, N'Очки защитные Delta Plus KILIMANDJARO (KILIMGRIN) открытые с прозрачными линзами', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (25, N'GN6ICZ', N'Каска защитная ', N'шт.', 154, 14, 14, 5, 15, 8, N'Каска защитная Исток (КАС001О) оранжевая', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (26, N'Z3LO0U', N'Очки защитные ', N'шт.', 228, 15, 15, 5, 9, 11, N'Очки защитные Delta Plus RUIZ (RUIZ1VI) закрытые с прозрачными линзами', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (27, N'QHNOKR', N'Маска защитная', N'шт.', 251, 14, 14, 5, 2, 22, N'Маска защитная Исток (ЩИТ001) ударопрочная и термостойкая', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (28, N'EQ6RKO', N'Подшлемник', N'шт.', 36, 16, 16, 5, 17, 22, N'Подшлемник для каски одноразовый', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (29, N'81F1WG', N'Каска защитная', N'шт.', 1500, 17, 17, 5, 2, 13, N'Каска защитная Delta Plus BASEBALL DIAMOND V UP (DIAM5UPBCFLBS) белая', NULL)
+GO
+INSERT [dbo].[Products] ([IDProduct], [Artikul], [Name], [Unit], [Price], [IDSuppliers], [IDManufacturers], [IDGategori], [Discount], [Quantity], [Description], [Image]) VALUES (30, N'0YGHZ7', N'Очки защитные ', N'шт.', 700, 16, 16, 5, 9, 36, N'Очки защитные Husqvarna Clear (5449638-01) открытые с прозрачными линзами', NULL)
+GO
+SET IDENTITY_INSERT [dbo].[Products] OFF
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (1, N'420151, г. Лесной, ул. Вишневая, 32')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (2, N'125061, г. Лесной, ул. Подгорная, 8')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (3, N'630370, г. Лесной, ул. Шоссейная, 24')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (4, N'400562, г. Лесной, ул. Зеленая, 32')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (5, N'614510, г. Лесной, ул. Маяковского, 47')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (6, N'410542, г. Лесной, ул. Светлая, 46')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (7, N'620839, г. Лесной, ул. Цветочная, 8')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (8, N'443890, г. Лесной, ул. Коммунистическая, 1')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (9, N'603379, г. Лесной, ул. Спортивная, 46')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (10, N'603721, г. Лесной, ул. Гоголя, 41')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (11, N'410172, г. Лесной, ул. Северная, 13')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (12, N'614611, г. Лесной, ул. Молодежная, 50')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (13, N'454311, г.Лесной, ул. Новая, 19')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (14, N'660007, г.Лесной, ул. Октябрьская, 19')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (15, N'603036, г. Лесной, ул. Садовая, 4')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (16, N'394060, г.Лесной, ул. Фрунзе, 43')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (17, N'410661, г. Лесной, ул. Школьная, 50')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (18, N'625590, г. Лесной, ул. Коммунистическая, 20')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (19, N'625683, г. Лесной, ул. 8 Марта')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (20, N'450983, г.Лесной, ул. Комсомольская, 26')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (21, N'394782, г. Лесной, ул. Чехова, 3')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (22, N'603002, г. Лесной, ул. Дзержинского, 28')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (23, N'450558, г. Лесной, ул. Набережная, 30')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (24, N'344288, г. Лесной, ул. Чехова, 1')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (25, N'614164, г.Лесной, ул. Степная, 30')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (26, N'394242, г. Лесной, ул. Коммунистическая, 43')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (27, N'660540, г. Лесной, ул. Солнечная, 25')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (28, N'125837, г. Лесной, ул. Шоссейная, 40')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (29, N'125703, г. Лесной, ул. Партизанская, 49')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (30, N'625283, г. Лесной, ул. Победы, 46')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (31, N'614753, г. Лесной, ул. Полевая, 35')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (32, N'426030, г. Лесной, ул. Маяковского, 44')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (33, N'450375, г. Лесной ул. Клубная, 44')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (34, N'625560, г. Лесной, ул. Некрасова, 12')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (35, N'630201, г. Лесной, ул. Комсомольская, 17')
+GO
+INSERT [dbo].[PVZ] ([ID], [Address]) VALUES (36, N'190949, г. Лесной, ул. Мичурина, 26')
 GO
 INSERT [dbo].[Roles] ([ID], [Name]) VALUES (1, N'Администратор')
+GO
 INSERT [dbo].[Roles] ([ID], [Name]) VALUES (2, N'Менеджер')
+GO
 INSERT [dbo].[Roles] ([ID], [Name]) VALUES (3, N'Авторизированный клиент')
 GO
-INSERT [dbo].[Status] ([ID], [Name]) VALUES (1, N'Новый')
-INSERT [dbo].[Status] ([ID], [Name]) VALUES (2, N'Завершен')
+INSERT [dbo].[Status] ([ID], [StatusOrder]) VALUES (1, N'Завершен')
 GO
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (1, N'М500')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (2, N'Изостронг')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (3, N'Knauf')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (4, N'MixMaster')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (5, N'ЛСР')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (6, N'ВОЛМА')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (7, N'Vinylon')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (8, N'Павловский завод ')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (9, N'Weber')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (10, N'Hesler')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (11, N'Armero')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (12, N'Wenzo Roma')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (13, N'KILIMGRIN')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (14, N'Исток')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (15, N'RUIZ')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (16, N'Husqvarna')
-INSERT [dbo].[Suppliers] ([ID], [Name]) VALUES (17, N'Delta')
+INSERT [dbo].[Status] ([ID], [StatusOrder]) VALUES (2, N'Новый ')
 GO
-INSERT [dbo].[Users] ([ID], [IDRole], [FIO], [Login], [Password]) VALUES (1, 1, N'Ворсин Петр Евгеньевич', N'94d5ous@gmail.com', N'uzWC67')
-INSERT [dbo].[Users] ([ID], [IDRole], [FIO], [Login], [Password]) VALUES (2, 1, N'Старикова Елена Павловна', N'uth4iz@mail.com', N'2L6KZG')
-INSERT [dbo].[Users] ([ID], [IDRole], [FIO], [Login], [Password]) VALUES (3, 1, N'Одинцов Серафим Артёмович', N'yzls62@outlook.com', N'JlFRCZ')
-INSERT [dbo].[Users] ([ID], [IDRole], [FIO], [Login], [Password]) VALUES (4, 2, N'Степанов Михаил Артёмович', N'1diph5e@tutanota.com', N'8ntwUp')
-INSERT [dbo].[Users] ([ID], [IDRole], [FIO], [Login], [Password]) VALUES (5, 2, N'Ворсин Петр Евгеньевич', N'tjde7c@yahoo.com', N'YOyhfR')
-INSERT [dbo].[Users] ([ID], [IDRole], [FIO], [Login], [Password]) VALUES (6, 2, N'Старикова Елена Павловна', N'wpmrc3do@tutanota.com', N'RSbvHv')
-INSERT [dbo].[Users] ([ID], [IDRole], [FIO], [Login], [Password]) VALUES (7, 3, N'Михайлюк Анна Вячеславовна', N'5d4zbu@tutanota.com', N'rwVDh9')
-INSERT [dbo].[Users] ([ID], [IDRole], [FIO], [Login], [Password]) VALUES (8, 3, N'Ситдикова Елена Анатольевна', N'ptec8ym@yahoo.com', N'LdNyos')
-INSERT [dbo].[Users] ([ID], [IDRole], [FIO], [Login], [Password]) VALUES (9, 3, N'Никифорова Весения Николаевна', N'1qz4kw@mail.com', N'gynQMT')
-INSERT [dbo].[Users] ([ID], [IDRole], [FIO], [Login], [Password]) VALUES (10, 3, N'Сазонов Руслан Германович', N'4np6se@mail.com', N'AtnDjr')
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (1, N'М500')
 GO
-ALTER TABLE [dbo].[OrderProduct]  WITH CHECK ADD  CONSTRAINT [FK_OrderProduct_Orders] FOREIGN KEY([NumberZakaza])
-REFERENCES [dbo].[Orders] ([NumberZakaza])
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (2, N'Изостронг')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (3, N'Knauf')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (4, N'MixMaster')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (5, N'ЛСР')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (6, N'ВОЛМА')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (7, N'Vinylon')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (8, N'Павловский завод ')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (9, N'Weber')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (10, N'Hesler')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (11, N'Armero')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (12, N'Wenzo Roma')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (13, N'KILIMGRIN')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (14, N'Исток')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (15, N'RUIZ')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (16, N'Husqvarna')
+GO
+INSERT [dbo].[Suppliers] ([ID], [Supplier]) VALUES (17, N'Delta')
+GO
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (1, 1, N'Ворсин Петр Евгеньевич', N'94d5ous@gmail.com', N'uzWC67')
+GO
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (2, 1, N'Старикова Елена Павловна', N'uth4iz@mail.com', N'2L6KZG')
+GO
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (3, 1, N'Одинцов Серафим Артёмович', N'yzls62@outlook.com', N'JlFRCZ')
+GO
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (4, 2, N'Степанов Михаил Артёмович', N'1diph5e@tutanota.com', N'8ntwUp')
+GO
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (5, 2, N'Ворсин Петр Евгеньевич', N'tjde7c@yahoo.com', N'YOyhfR')
+GO
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (6, 2, N'Старикова Елена Павловна', N'wpmrc3do@tutanota.com', N'RSbvHv')
+GO
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (7, 3, N'Михайлюк Анна Вячеславовна', N'5d4zbu@tutanota.com', N'rwVDh9')
+GO
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (8, 3, N'Ситдикова Елена Анатольевна', N'ptec8ym@yahoo.com', N'LdNyos')
+GO
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (9, 3, N'Никифорова Весения Николаевна', N'1qz4kw@mail.com', N'gynQMT')
+GO
+INSERT [dbo].[Users] ([ID], [IDRoles], [FIO], [Login], [Password]) VALUES (10, 3, N'Сазонов Руслан Германович', N'4np6se@mail.com', N'AtnDjr')
+GO
+ALTER TABLE [dbo].[OrderProduct]  WITH CHECK ADD  CONSTRAINT [FK_OrderProduct_Orders] FOREIGN KEY([IDOrder])
+REFERENCES [dbo].[Orders] ([IDOrder])
 GO
 ALTER TABLE [dbo].[OrderProduct] CHECK CONSTRAINT [FK_OrderProduct_Orders]
 GO
-ALTER TABLE [dbo].[OrderProduct]  WITH CHECK ADD  CONSTRAINT [FK_OrderProduct_Products] FOREIGN KEY([Artickle])
-REFERENCES [dbo].[Products] ([Artickle])
+ALTER TABLE [dbo].[OrderProduct]  WITH CHECK ADD  CONSTRAINT [FK_OrderProduct_Products] FOREIGN KEY([IDProduct])
+REFERENCES [dbo].[Products] ([IDProduct])
 GO
 ALTER TABLE [dbo].[OrderProduct] CHECK CONSTRAINT [FK_OrderProduct_Products]
 GO
-ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_Address] FOREIGN KEY([Adress])
-REFERENCES [dbo].[Address] ([ID])
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_PVZ] FOREIGN KEY([AddressPoint])
+REFERENCES [dbo].[PVZ] ([ID])
 GO
-ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_Address]
+ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_PVZ]
 GO
-ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_Status] FOREIGN KEY([StatusID])
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_Status] FOREIGN KEY([IDStatus])
 REFERENCES [dbo].[Status] ([ID])
 GO
 ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_Status]
 GO
-ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_Users] FOREIGN KEY([IDUser])
+ALTER TABLE [dbo].[Orders]  WITH CHECK ADD  CONSTRAINT [FK_Orders_Users] FOREIGN KEY([IDUsers])
 REFERENCES [dbo].[Users] ([ID])
 GO
 ALTER TABLE [dbo].[Orders] CHECK CONSTRAINT [FK_Orders_Users]
 GO
-ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_Gategori] FOREIGN KEY([IDCategory])
-REFERENCES [dbo].[Gategori] ([ID])
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_Category] FOREIGN KEY([IDGategori])
+REFERENCES [dbo].[Category] ([ID])
 GO
-ALTER TABLE [dbo].[Products] CHECK CONSTRAINT [FK_Products_Gategori]
+ALTER TABLE [dbo].[Products] CHECK CONSTRAINT [FK_Products_Category]
 GO
-ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_Manufacturers] FOREIGN KEY([IDManufacturer])
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_Manufacturers] FOREIGN KEY([IDManufacturers])
 REFERENCES [dbo].[Manufacturers] ([ID])
 GO
 ALTER TABLE [dbo].[Products] CHECK CONSTRAINT [FK_Products_Manufacturers]
 GO
-ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_Suppliers] FOREIGN KEY([IDSupplier])
+ALTER TABLE [dbo].[Products]  WITH CHECK ADD  CONSTRAINT [FK_Products_Suppliers] FOREIGN KEY([IDSuppliers])
 REFERENCES [dbo].[Suppliers] ([ID])
 GO
 ALTER TABLE [dbo].[Products] CHECK CONSTRAINT [FK_Products_Suppliers]
 GO
-ALTER TABLE [dbo].[Users]  WITH CHECK ADD  CONSTRAINT [FK_Users_Roles] FOREIGN KEY([IDRole])
+ALTER TABLE [dbo].[Users]  WITH CHECK ADD  CONSTRAINT [FK_Users_Roles] FOREIGN KEY([IDRoles])
 REFERENCES [dbo].[Roles] ([ID])
 GO
 ALTER TABLE [dbo].[Users] CHECK CONSTRAINT [FK_Users_Roles]

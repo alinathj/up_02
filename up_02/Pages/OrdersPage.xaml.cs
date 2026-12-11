@@ -1,96 +1,91 @@
-﻿using System.Linq;
+﻿using System;
+using System.Data.Entity;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using up_02.Window;
 
 namespace up_02.Pages
 {
-
+    /// <summary>
+    /// Логика взаимодействия для страницы заказов.
+    /// </summary>
     public partial class OrdersPage : Page
     {
-
         public OrdersPage()
         {
             InitializeComponent();
-            LoadRights();
-            LoadOrders();
+            LoadData();
+            UserRole();
         }
 
-        /// <summary>
-        /// Настраивает видимость кнопок управления в зависимости от роли пользователя.
-        /// </summary>
-        private void LoadRights()
+        private void UserRole()
         {
-            if (Core.CurrentUser != null)
+            if (Core.CurrentUser != null && Core.CurrentUser.IDRoles == 1)
             {
-                txtUserInfoOrders.Text = $"Заказы ({Core.CurrentUser.FIO})";
-                if (Core.CurrentUser.IDRole == 1)
-                    AdminOrderButtons.Visibility = Visibility.Visible;
-                else
-                    AdminOrderButtons.Visibility = Visibility.Collapsed;
+                TovarPanel.Visibility = Visibility.Visible;
+                txtUserInfoOrders.Text = $"Администратор: {Core.CurrentUser.FIO}";
+            }
+            else
+            {
+                TovarPanel.Visibility = Visibility.Collapsed;
+                if (Core.CurrentUser != null) txtUserInfoOrders.Text = $"Менеджер: {Core.CurrentUser.FIO}";
             }
         }
 
-        /// <summary>
-        /// Загружает список всех заказов из базы данных.
-        /// </summary>
-        private void LoadOrders()
+        private void LoadData()
         {
-            dgOrders.ItemsSource = Core.Context.Orders.ToList();
+            lstOrders.ItemsSource = Core.Context.Orders.Include(o => o.Status).Include(o => o.PVZ).ToList();
         }
 
-        private void btnAddOrder_Click(object sender, RoutedEventArgs e)
+        private void ButtonAddOrder_Click(object sender, RoutedEventArgs e)
         {
-            CrudOrders window = new CrudOrders();
-            if (window.ShowDialog() == true) LoadOrders();
+            var crudOrder = new CrudOrders(null);
+            crudOrder.ShowDialog();
+            LoadData();
         }
 
-        /// <summary>
-        /// Открывает окно редактирования выбранного заказа.
-        /// </summary>
-        private void btnEditOrder_Click(object sender, RoutedEventArgs e)
+        private void ButtonDeleteOrder_Click(object sender, RoutedEventArgs e)
         {
-            if (dgOrders.SelectedItem is Orders selectedOrder)
+            var order = lstOrders.SelectedItem as Orders;
+            if (order == null)
             {
-                CrudOrders window = new CrudOrders(selectedOrder);
-                if (window.ShowDialog() == true) LoadOrders();
+                MessageBox.Show("Сначала выберите заказ!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
             }
-            else MessageBox.Show("Выберите заказ!");
-        }
 
-        /// <summary>
-        /// Обрабатывает двойной клик для перехода в режим редактирования.
-        /// </summary>
-        private void dgOrders_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        {
-            if (Core.CurrentUser != null && Core.CurrentUser.IDRole == 1)
-                btnEditOrder_Click(sender, e);
-        }
-
-        /// <summary>
-        /// Удаляет выбранный заказ из базы данных.
-        /// </summary>
-        private void btnDeleteOrder_Click(object sender, RoutedEventArgs e)
-        {
-            if (dgOrders.SelectedItem is Orders selectedOrder)
+            if (MessageBox.Show($"Вы уверены в удалении заказа №{order.IDOrder}?", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
             {
-                if (MessageBox.Show("Удалить заказ?", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                try
                 {
-                    try
-                    {
-                        Core.Context.Orders.Remove(selectedOrder);
-                        Core.Context.SaveChanges();
-                        LoadOrders();
-                    }
-                    catch { MessageBox.Show("Ошибка удаления! Возможно, в заказе есть товары."); }
+                    var orderProducts = Core.Context.OrderProduct.Where(op => op.IDOrder == order.IDOrder).ToList();
+                    Core.Context.OrderProduct.RemoveRange(orderProducts);
+                    Core.Context.Orders.Remove(order);
+                    Core.Context.SaveChanges();
+                    MessageBox.Show($"Заказ {order.IDOrder} успешно удалён", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                    LoadData();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка при удалении: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
             }
         }
 
-        /// <summary>
-        /// Возвращает пользователя на страницу каталога.
-        /// </summary>
-        private void btnBack_Click(object sender, RoutedEventArgs e)
+        private void lstOrders_SelectionChanged(object sender, MouseButtonEventArgs e)
+        {
+            if (Core.CurrentUser == null || Core.CurrentUser.IDRoles != 1) return;
+
+            var selectedOrder = lstOrders.SelectedItem as Orders;
+            if (selectedOrder == null) return;
+
+            var crudOrder = new CrudOrders(selectedOrder);
+            crudOrder.ShowDialog();
+            LoadData();
+        }
+
+        private void BtnBack_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new CatalogPage());
         }

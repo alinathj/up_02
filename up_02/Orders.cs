@@ -20,17 +20,18 @@ namespace up_02
             this.OrderProduct = new HashSet<OrderProduct>();
         }
     
-        public int NumberZakaza { get; set; }
-        public System.DateTime DataZakaza { get; set; }
-        public System.DateTime DataDostavki { get; set; }
-        public int Adress { get; set; }
-        public int IDUser { get; set; }
-        public int Cod { get; set; }
-        public int StatusID { get; set; }
+        public int IDOrder { get; set; }
+        public string Artikul { get; set; }
+        public System.DateTime OrderDate { get; set; }
+        public System.DateTime DeliveryDate { get; set; }
+        public int AddressPoint { get; set; }
+        public int IDUsers { get; set; }
+        public Nullable<int> Kod { get; set; }
+        public int IDStatus { get; set; }
     
-        public virtual Address Address { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }
+        public virtual PVZ PVZ { get; set; }
         public virtual Status Status { get; set; }
         public virtual Users Users { get; set; }
     }

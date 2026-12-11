@@ -1,184 +1,225 @@
-﻿using System.Linq;
+﻿using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
-using up_02.Window; 
+using up_02.Window;
 
 namespace up_02.Pages
 {
-
+    /// <summary>
+    /// Логика взаимодействия для страницы каталога товаров.
+    /// </summary>
     public partial class CatalogPage : Page
     {
+        private List<Products> _allProducts = new List<Products>();
+        public string Source = "";
+        public string Sort = "";
+        public string Fulter = "";
+
         public CatalogPage()
         {
             InitializeComponent();
-            LoadUserInfoAndRights();
-            LoadCategories();
-            LoadProducts();
+            LoadData();
+            UserRole();
         }
 
-        private void LoadUserInfoAndRights()
+        private void UserRole()
         {
             if (Core.CurrentUser != null)
             {
-                int roleId = Core.CurrentUser.IDRole;
-                string roleName = "";
-
-                if (roleId == 1) 
+                switch (Core.CurrentUser.IDRoles) 
                 {
-                    roleName = "Администратор";
-                    FilterPanel.Visibility = Visibility.Visible;
-                    AdminButtonsPanel.Visibility = Visibility.Visible;
-                    btnGoToOrders.Visibility = Visibility.Visible;
+                    case 1:
+                        FilterPanel.Visibility = Visibility.Visible;
+                        TovarPanel.Visibility = Visibility.Visible;
+                        btnOrder.Visibility = Visibility.Visible;
+                        txtUserInfo.Text = $"Администратор: {Core.CurrentUser.FIO}";
+                        break;
+                    case 2:
+                        FilterPanel.Visibility = Visibility.Visible;
+                        TovarPanel.Visibility = Visibility.Collapsed;
+                        btnOrder.Visibility = Visibility.Visible;
+                        txtUserInfo.Text = $"Менеджер: {Core.CurrentUser.FIO}";
+                        break;
+                    default:
+                        FilterPanel.Visibility = Visibility.Collapsed;
+                        TovarPanel.Visibility = Visibility.Collapsed;
+                        btnOrder.Visibility = Visibility.Collapsed;
+                        txtUserInfo.Text = $"Клиент: {Core.CurrentUser.FIO}";
+                        break;
                 }
-                else if (roleId == 2) 
-                {
-                    roleName = "Менеджер";
-                    FilterPanel.Visibility = Visibility.Visible;
-                    AdminButtonsPanel.Visibility = Visibility.Collapsed;
-                    btnGoToOrders.Visibility = Visibility.Visible;
-                }
-                else 
-                {
-                    roleName = "Клиент";
-                    FilterPanel.Visibility = Visibility.Collapsed;
-                    AdminButtonsPanel.Visibility = Visibility.Collapsed;
-                    btnGoToOrders.Visibility = Visibility.Collapsed;
-                }
-
-                txtUserInfo.Text = $"{roleName}: {Core.CurrentUser.FIO}";
             }
             else
             {
-                txtUserInfo.Text = "Гость";
                 FilterPanel.Visibility = Visibility.Collapsed;
-                AdminButtonsPanel.Visibility = Visibility.Collapsed;
-                btnGoToOrders.Visibility = Visibility.Collapsed;
+                TovarPanel.Visibility = Visibility.Collapsed;
+                btnOrder.Visibility = Visibility.Collapsed;
+                txtUserInfo.Text = "Гость";
             }
         }
 
-        /// <summary>
-        /// Загружает категории товаров в выпадающий список.
-        /// </summary>
-        private void LoadCategories()
+        public void LoadData()
         {
-            var categories = Core.Context.Gategori.ToList();
-            categories.Insert(0, new Gategori { ID = 0, Name = "Все" });
-            cmbCategoryFilter.ItemsSource = categories;
-            cmbCategoryFilter.SelectedIndex = 0;
+            _allProducts = Core.Context.Products.Include(p => p.Category).Include(p => p.Suppliers).Include(p => p.Manufacturers).AsNoTracking().ToList();
+
+            var SupplerName = Core.Context.Suppliers.Select(s => s.Supplier).Distinct().OrderBy(s => s).ToList();
+            SupplerName.Insert(0, "Все поставщики");
+            cmbSupplier.ItemsSource = SupplerName;
+            cmbSupplier.SelectedIndex = 0;
+
+            ApplyFilter();
         }
 
-        /// <summary>
-        /// Загружает и фильтрует товары в зависимости от введенных параметров.
-        /// </summary>
-        private void LoadProducts()
+        public void ApplyFilter()
         {
-            if (dgProducts == null) return;
+            if (lstTovar == null) return;
 
-            var query = Core.Context.Products.AsQueryable();
+            IEnumerable<Products> filteredList = _allProducts;
 
-            if (txtSearch != null && !string.IsNullOrWhiteSpace(txtSearch.Text))
+            if (!string.IsNullOrWhiteSpace(Source))
             {
-                string searchText = txtSearch.Text.ToLower();
-                query = query.Where(p => p.Name.ToLower().Contains(searchText));
+                string[] SearceWords = Source.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                filteredList = filteredList.Where(p =>
+                {
+                    string combinedText = $"{p.Name} {p.Unit} {p.Suppliers.Supplier} {p.Manufacturers.Manufacturer} ".ToLower() +
+                    $"{p.Category.CategoryTovara} {p.Description} ".ToLower();
+                    return SearceWords.All(word => combinedText.Contains(word));
+                });
             }
-
-            if (cmbCategoryFilter != null && cmbCategoryFilter.SelectedItem is Gategori selectedCat && selectedCat.ID != 0)
+            if (!string.IsNullOrWhiteSpace(Sort))
             {
-                query = query.Where(p => p.IDCategory == selectedCat.ID);
+                switch (Sort)
+                {
+                    case "Цене (Возрастание)": filteredList = filteredList.OrderBy(p => p.Price); break;
+                    case "Цене (Убывание)": filteredList = filteredList.OrderByDescending(p => p.Price); break;
+                    case "Количеству на складе (Возрастание)": filteredList = filteredList.OrderBy(p => p.Quantity); break; 
+                    case "Количеству на складе (Убывание)": filteredList = filteredList.OrderByDescending(p => p.Quantity); break; 
+                }
             }
-
-            if (cmbSort != null)
+            if (!string.IsNullOrWhiteSpace(Fulter))
             {
-                if (cmbSort.SelectedIndex == 1)
-                    query = query.OrderBy(p => p.Price);
-                else if (cmbSort.SelectedIndex == 2)
-                    query = query.OrderByDescending(p => p.Price);
+                filteredList = filteredList.Where(p => p.Suppliers.Supplier == Fulter);
             }
-
-            dgProducts.ItemsSource = query.ToList();
+            lstTovar.ItemsSource = filteredList.ToList();
         }
 
-        private void txtSearch_TextChanged(object sender, TextChangedEventArgs e) => LoadProducts();
-        private void cmbCategoryFilter_SelectionChanged(object sender, SelectionChangedEventArgs e) => LoadProducts();
-        private void cmbSort_SelectionChanged(object sender, SelectionChangedEventArgs e) => LoadProducts();
-
-        /// <summary>
-        /// Применяет цвет фона к строкам, где скидка больше 12% (по заданию СтройМатериалов).
-        /// </summary>
-        private void dgProducts_LoadingRow(object sender, DataGridRowEventArgs e)
+        private void ItemBorder_Loaded(object sender, RoutedEventArgs e)
         {
-            var product = e.Row.Item as Products;
-            if (product != null && product.Discount > 12)
+            var border = sender as Border;
+            var p = border.DataContext as Products;
+
+            if (p.Quantity == 0) 
             {
-                e.Row.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F4A460"));
+                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#87CEEB"));
+            }
+            else if (p.Discount > 12)
+            {
+                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F4A460"));
+            }
+            else
+            {
+                border.Background = Brushes.White;
             }
         }
 
-        /// <summary>
-        /// Переход на страницу заказов.
-        /// </summary>
-        private void btnGoToOrders_Click(object sender, RoutedEventArgs e)
+        private void OldPrice_Loaded(object sender, RoutedEventArgs e)
+        {
+            var tb = sender as TextBlock;
+            var p = tb.DataContext as Products;
+            tb.Visibility = p.Discount > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void FinalPrice_Loaded(object sender, RoutedEventArgs e)
+        {
+            var tb = sender as TextBlock;
+            var p = tb.DataContext as Products;
+            decimal final = Math.Round((decimal)p.Price * (1 - (decimal)p.Discount / 100), 2);
+            tb.Text = final.ToString();
+        }
+
+        private void txtSource_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (txtSource == null) return;
+            Source = txtSource.Text?.Trim().ToLower();
+            ApplyFilter();
+        }
+
+        private void cmbPrice_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cmbPrice == null) return;
+            if (cmbPrice.SelectedItem is ComboBoxItem comboBoxItem)
+            {
+                Sort = comboBoxItem.Content.ToString();
+                ApplyFilter();
+            }
+        }
+
+        private void cmbSupplier_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cmbSupplier == null) return;
+            string selected = cmbSupplier.SelectedItem as string;
+            Fulter = selected == "Все поставщики" ? "" : (selected ?? "");
+            ApplyFilter();
+        }
+
+        private void ButtonAddProduct_Click(object sender, RoutedEventArgs e)
+        {
+            var crudProduct = new CrudProduct(null);
+            crudProduct.ShowDialog();
+            LoadData();
+        }
+
+        private void ButtonDeleteProduct_Click(object sender, RoutedEventArgs e)
+        {
+            var product = lstTovar.SelectedItem as Products;
+            if (product == null)
+            {
+                MessageBox.Show("Сначала выберите товар!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+
+            if (MessageBox.Show($"Вы уверены в удалении товара \"{product.Name}\"?", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    var productToDelete = Core.Context.Products.Find(product.IDProduct);
+                    if (productToDelete != null)
+                    {
+                        Core.Context.Products.Remove(productToDelete);
+                        Core.Context.SaveChanges();
+                        MessageBox.Show($"Товар {product.Name} успешно удален", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                        LoadData();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        private void lstTovar_SelectionChanged(object sender, MouseButtonEventArgs e)
+        {
+            if (Core.CurrentUser == null || Core.CurrentUser.IDRoles != 1) return;
+
+            var selectedTovar = lstTovar.SelectedItem as Products;
+            if (selectedTovar != null)
+            {
+                var crudProduct = new CrudProduct(selectedTovar);
+                crudProduct.ShowDialog();
+                LoadData();
+            }
+        }
+
+        private void BtnOrders_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new OrdersPage());
         }
 
-        /// <summary>
-        /// Открывает окно добавления нового товара.
-        /// </summary>
-        private void btnAddProduct_Click(object sender, RoutedEventArgs e)
-        {
-            CrudProduct window = new CrudProduct();
-            if (window.ShowDialog() == true) LoadProducts();
-        }
-
-        /// <summary>
-        /// Открывает окно редактирования выбранного товара.
-        /// </summary>
-        private void btnEditProduct_Click(object sender, RoutedEventArgs e)
-        {
-            if (dgProducts.SelectedItem is Products selectedProduct)
-            {
-                CrudProduct window = new CrudProduct(selectedProduct);
-                if (window.ShowDialog() == true) LoadProducts();
-            }
-            else MessageBox.Show("Выберите товар для редактирования!");
-        }
-
-        private void dgProducts_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        {
-            if (Core.CurrentUser != null && Core.CurrentUser.IDRole == 1)
-                btnEditProduct_Click(sender, e);
-        }
-
-        /// <summary>
-        /// Удаляет выбранный товар из базы данных.
-        /// </summary>
-        private void btnDeleteProduct_Click(object sender, RoutedEventArgs e)
-        {
-            if (dgProducts.SelectedItem is Products selectedProduct)
-            {
-                var result = MessageBox.Show($"Удалить товар {selectedProduct.Name}?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
-                if (result == MessageBoxResult.Yes)
-                {
-                    try
-                    {
-                        Core.Context.Products.Remove(selectedProduct);
-                        Core.Context.SaveChanges();
-                        LoadProducts();
-                    }
-                    catch
-                    {
-                        MessageBox.Show("Нельзя удалить товар, так как он присутствует в заказах!");
-                    }
-                }
-            }
-            else MessageBox.Show("Выберите товар для удаления!");
-        }
-
-        /// <summary>
-        /// Выполняет выход из учетной записи.
-        /// </summary>
         private void btnLogout_Click(object sender, RoutedEventArgs e)
         {
             Core.CurrentUser = null;

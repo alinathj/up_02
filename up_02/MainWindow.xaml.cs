@@ -29,5 +29,13 @@ namespace up_02
             InitializeComponent();
             MainFrame.Navigate(new LoginPage());
         }
+
+        private void MainFrame_Navigated(object sender, NavigationEventArgs e)
+        {
+            if (e.Content is Page page)
+            {
+                Title = page.Title;
+            }
+        }
     }
 }

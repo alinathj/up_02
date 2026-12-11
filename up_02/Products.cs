@@ -20,19 +20,20 @@ namespace up_02
             this.OrderProduct = new HashSet<OrderProduct>();
         }
     
-        public string Artickle { get; set; }
+        public int IDProduct { get; set; }
+        public string Artikul { get; set; }
         public string Name { get; set; }
         public string Unit { get; set; }
-        public int Price { get; set; }
-        public int IDSupplier { get; set; }
-        public int IDManufacturer { get; set; }
-        public int IDCategory { get; set; }
-        public int Discount { get; set; }
-        public int QuantityStock { get; set; }
+        public double Price { get; set; }
+        public int IDSuppliers { get; set; }
+        public int IDManufacturers { get; set; }
+        public int IDGategori { get; set; }
+        public double Discount { get; set; }
+        public int Quantity { get; set; }
         public string Description { get; set; }
         public string Image { get; set; }
     
-        public virtual Gategori Gategori { get; set; }
+        public virtual Category Category { get; set; }
         public virtual Manufacturers Manufacturers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }

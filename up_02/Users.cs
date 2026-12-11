@@ -21,7 +21,7 @@ namespace up_02
         }
     
         public int ID { get; set; }
-        public int IDRole { get; set; }
+        public Nullable<int> IDRoles { get; set; }
         public string FIO { get; set; }
         public string Login { get; set; }
         public string Password { get; set; }

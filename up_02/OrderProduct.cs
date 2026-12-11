@@ -15,8 +15,8 @@ namespace up_02
     public partial class OrderProduct
     {
         public int ID { get; set; }
-        public int NumberZakaza { get; set; }
-        public string Artickle { get; set; }
+        public int IDOrder { get; set; }
+        public int IDProduct { get; set; }
         public int Quantity { get; set; }
     
         public virtual Orders Orders { get; set; }

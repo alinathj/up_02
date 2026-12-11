@@ -12,19 +12,16 @@ namespace up_02
     using System;
     using System.Collections.Generic;
     
-    public partial class Address
+    public partial class PVZ
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Address()
+        public PVZ()
         {
             this.Orders = new HashSet<Orders>();
         }
     
         public int ID { get; set; }
-        public int Index { get; set; }
-        public string City { get; set; }
-        public string Street { get; set; }
-        public Nullable<int> HouseNumber { get; set; }
+        public string Address { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Orders> Orders { get; set; }

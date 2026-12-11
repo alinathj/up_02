@@ -13,10 +13,10 @@ namespace up_02
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class BuildingSupplyStoreEntities : DbContext
+    public partial class DemoStroyEntities : DbContext
     {
-        public BuildingSupplyStoreEntities()
-            : base("name=BuildingSupplyStoreEntities")
+        public DemoStroyEntities()
+            : base("name=DemoStroyEntities")
         {
         }
     
@@ -25,12 +25,12 @@ namespace up_02
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<Address> Address { get; set; }
-        public virtual DbSet<Gategori> Gategori { get; set; }
+        public virtual DbSet<Category> Category { get; set; }
         public virtual DbSet<Manufacturers> Manufacturers { get; set; }
         public virtual DbSet<OrderProduct> OrderProduct { get; set; }
         public virtual DbSet<Orders> Orders { get; set; }
         public virtual DbSet<Products> Products { get; set; }
+        public virtual DbSet<PVZ> PVZ { get; set; }
         public virtual DbSet<Roles> Roles { get; set; }
         public virtual DbSet<Status> Status { get; set; }
         public virtual DbSet<Suppliers> Suppliers { get; set; }
