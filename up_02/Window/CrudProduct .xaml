@@ -6,56 +6,56 @@
         xmlns:local="clr-namespace:up_02.Window"
         mc:Ignorable="d"
         Title="CrudProduct" Height="450" Width="800">
-    <Grid Margin="10">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Border Width="500">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="650">
+                <StackPanel>
+                    <StackPanel x:Name="spID" Orientation="Vertical">
+                        <TextBlock Text="Артикул"/>
+                        <TextBox x:Name="txtArtikul" IsReadOnly="True" Height="25"/>
+                    </StackPanel>
 
-        <ScrollViewer Grid.Row="0">
-            <StackPanel>
-                <TextBlock Text="Артикул:" Margin="0,5"/>
-                <TextBox x:Name="txtArtikul" Height="25" Margin="0,0,0,10"/>
+                    <StackPanel Orientation="Vertical" Margin="0,10,0,0">
+                        <TextBlock Text="Фото товара"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBox x:Name="txtImage" Height="25" Width="300" Margin="0,0,5,0" IsReadOnly="True"/>
+                            <Button Content="Загрузить фото" Height="25" Click="BtnDowlound_Click" Background="{StaticResource BrushAccent}"/>
+                        </StackPanel>
+                        <Image x:Name="ImgPreview" Height="150" Width="150" Stretch="Uniform" HorizontalAlignment="Center" Margin="0,10"/>
+                    </StackPanel>
 
-                <TextBlock Text="Название:" Margin="0,5"/>
-                <TextBox x:Name="txtName" Height="25" Margin="0,0,0,10"/>
+                    <TextBlock Text="Наименование товара" Margin="0,5"/>
+                    <TextBox x:Name="txtName" Height="25"/>
 
-                <TextBlock Text="Цена:" Margin="0,5"/>
-                <TextBox x:Name="txtPrice" Height="25" Margin="0,0,0,10"/>
+                    <TextBlock Text="Категория товара" Margin="0,5"/>
+                    <ComboBox x:Name="cmbCategory" SelectedValuePath="ID" DisplayMemberPath="CategoryTovara" Height="25"/>
 
-                <TextBlock Text="Скидка (%):" Margin="0,5"/>
-                <TextBox x:Name="txtDiscount" Height="25" Margin="0,0,0,10"/>
+                    <TextBlock Text="Описание товара" Margin="0,5"/>
+                    <TextBox x:Name="txtDescription" TextWrapping="Wrap" Height="60"/>
 
-                <TextBlock Text="Количество:" Margin="0,5"/>
-                <TextBox x:Name="txtQuantity" Height="25" Margin="0,0,0,10"/>
+                    <TextBlock Text="Производитель" Margin="0,5"/>
+                    <ComboBox x:Name="cmbManufacturer" SelectedValuePath="ID" DisplayMemberPath="Manufacturer" Height="25"/>
 
-                <TextBlock Text="Единица измерения:" Margin="0,5"/>
-                <TextBox x:Name="txtUnit" Height="25" Margin="0,0,0,10"/>
+                    <TextBlock Text="Поставщик" Margin="0,5"/>
+                    <ComboBox x:Name="cmbSupplier" SelectedValuePath="ID" DisplayMemberPath="Supplier" Height="25"/>
 
-                <TextBlock Text="Категория:" Margin="0,5"/>
-                <ComboBox x:Name="cmbCategory" Height="25" DisplayMemberPath="CategoryTovara" Margin="0,0,0,10"/>
+                    <TextBlock Text="Цена" Margin="0,5"/>
+                    <TextBox x:Name="txtPrice" Height="25"/>
 
-                <TextBlock Text="Производитель:" Margin="0,5"/>
-                <ComboBox x:Name="cmbManufacturer" Height="25" DisplayMemberPath="Manufacturer" Margin="0,0,0,10"/>
+                    <TextBlock Text="Единица измерения" Margin="0,5"/>
+                    <TextBox x:Name="txtUnit" Height="25"/>
 
-                <TextBlock Text="Поставщик:" Margin="0,5"/>
-                <ComboBox x:Name="cmbSupplier" Height="25" DisplayMemberPath="Supplier" Margin="0,0,0,10"/>
+                    <TextBlock Text="Количество на складе" Margin="0,5"/>
+                    <TextBox x:Name="txtQuantity" Height="25"/>
 
-                <TextBlock Text="Описание:" Margin="0,5"/>
-                <TextBox x:Name="txtDescription" Height="60" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                    <TextBlock Text="Действующая скидка" Margin="0,5"/>
+                    <TextBox x:Name="txtDiscount" Height="25"/>
 
-                <TextBlock Text="Фото:" Margin="0,5"/>
-                <StackPanel Orientation="Horizontal">
-                    <Image x:Name="imgProduct" Width="100" Height="100" Margin="0,0,10,0" Stretch="Uniform"/>
-                    <Button Content="Выбрать фото" Click="btnSelectImage_Click" Padding="10,5" VerticalAlignment="Top"/>
+                    <Button Content="Сохранить" Click="BtnSave_Click" Margin="0,20,0,5" Height="35" Background="{StaticResource BrushAccent}"/>
+                    <Button Content="Назад без сохранения" Click="BtnBack_Click" Height="30"/>
                 </StackPanel>
-            </StackPanel>
-        </ScrollViewer>
-
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
-            <Button Content="Сохранить" Click="btnSave_Click" Width="100" Height="35" Background="{StaticResource BrushAccent}" Margin="0,0,10,0"/>
-            <Button Content="Отмена" Click="btnCancel_Click" Width="100" Height="35"/>
-        </StackPanel>
+            </ScrollViewer>
+        </Border>
     </Grid>
 </Window>
 

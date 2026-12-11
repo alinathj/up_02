@@ -11,73 +11,88 @@ namespace up_02.Window
     {
         private Orders _currentOrder;
 
-        /// <summary>
-        /// Конструктор окна.
-        /// </summary>
-        /// <param name="order">Объект заказа для редактирования. Если null, создается новый заказ.</param>
-        public CrudOrders(Orders order = null)
+        public CrudOrders(Orders order)
         {
             InitializeComponent();
-            LoadComboBoxes();
+            LoadData();
 
             if (order != null)
             {
-                _currentOrder = order;
-                Title = "Редактирование заказа";
-                dpOrderDate.SelectedDate = _currentOrder.OrderDate;
-                dpDeliveryDate.SelectedDate = _currentOrder.DeliveryDate;
-                cmbPVZ.SelectedValue = _currentOrder.AddressPoint;
-                cmbUser.SelectedValue = _currentOrder.IDUsers;
-                cmbStatus.SelectedValue = _currentOrder.IDStatus;
+                _currentOrder = Core.Context.Orders.FirstOrDefault(o => o.IDOrder == order.IDOrder) ?? order;
             }
             else
             {
-                _currentOrder = new Orders();
-                Title = "Добавление заказа";
-                dpOrderDate.SelectedDate = DateTime.Now;
+                _currentOrder = new Orders
+                {
+                    OrderDate = DateTime.Today,
+                    DeliveryDate = DateTime.Today.AddDays(3)
+                };
             }
+            FillFields();
         }
 
-        /// <summary>
-        /// Заполняет выпадающие списки данными из БД (ПВЗ, Пользователи, Статусы).
-        /// </summary>
-        private void LoadComboBoxes()
+        private void LoadData()
         {
+            cmbStatus.ItemsSource = Core.Context.Status.ToList();
             cmbPVZ.ItemsSource = Core.Context.PVZ.ToList();
             cmbUser.ItemsSource = Core.Context.Users.ToList();
-            cmbStatus.ItemsSource = Core.Context.Status.ToList();
         }
 
         /// <summary>
-        /// Сохраняет данные заказа в базу данных.
+        /// Заполняет элементы управления формы данными текущего заказа.
         /// </summary>
-        private void btnSave_Click(object sender, RoutedEventArgs e)
+        private void FillFields()
         {
-            if (dpOrderDate.SelectedDate == null || dpDeliveryDate.SelectedDate == null ||
-                cmbPVZ.SelectedItem == null || cmbUser.SelectedItem == null || cmbStatus.SelectedItem == null)
+            if (_currentOrder != null)
             {
-                MessageBox.Show("Заполните все поля!");
+                if (_currentOrder.IDUsers > 0) cmbUser.SelectedValue = _currentOrder.IDUsers;
+                if (_currentOrder.IDStatus > 0) cmbStatus.SelectedValue = _currentOrder.IDStatus;
+                if (_currentOrder.AddressPoint > 0) cmbPVZ.SelectedValue = _currentOrder.AddressPoint;
+            }
+
+            dpOrderDate.SelectedDate = _currentOrder.OrderDate == default(DateTime) ? DateTime.Today : _currentOrder.OrderDate;
+            dpDeliveryDate.SelectedDate = _currentOrder.DeliveryDate == default(DateTime) ? DateTime.Today.AddDays(3) : _currentOrder.DeliveryDate;
+        }
+
+        private void BtnSave_Click(object sender, RoutedEventArgs e)
+        {
+            if (cmbUser.SelectedItem == null || cmbStatus.SelectedItem == null || cmbPVZ.SelectedItem == null ||
+                !dpOrderDate.SelectedDate.HasValue || !dpDeliveryDate.SelectedDate.HasValue)
+            {
+                MessageBox.Show("Заполните все поля!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
-            _currentOrder.OrderDate = dpOrderDate.SelectedDate.Value;
-            _currentOrder.DeliveryDate = dpDeliveryDate.SelectedDate.Value;
-            _currentOrder.AddressPoint = (int)cmbPVZ.SelectedValue;
-            _currentOrder.IDUsers = (int)cmbUser.SelectedValue;
-            _currentOrder.IDStatus = (int)cmbStatus.SelectedValue;
-            _currentOrder.Kod = new Random().Next(100, 999);
-
-            if (Title == "Добавление заказа")
+            if (dpDeliveryDate.SelectedDate.Value.Date < dpOrderDate.SelectedDate.Value.Date)
             {
-                _currentOrder.IDOrder = Core.Context.Orders.Any() ? Core.Context.Orders.Max(o => o.IDOrder) + 1 : 1;
-                Core.Context.Orders.Add(_currentOrder);
+                MessageBox.Show("Дата выдачи не может быть раньше даты заказа", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
             }
 
-            Core.Context.SaveChanges();
-            DialogResult = true;
-            Close();
+            try
+            {
+                _currentOrder.IDUsers = (int)cmbUser.SelectedValue;
+                _currentOrder.IDStatus = (int)cmbStatus.SelectedValue;
+                _currentOrder.AddressPoint = (int)cmbPVZ.SelectedValue;
+                _currentOrder.OrderDate = dpOrderDate.SelectedDate.Value;
+                _currentOrder.DeliveryDate = dpDeliveryDate.SelectedDate.Value;
+
+                if (_currentOrder.IDOrder == 0)
+                {
+                    _currentOrder.Kod = (Core.Context.Orders.Max(o => (int?)o.Kod) ?? 0) + 1;
+                    Core.Context.Orders.Add(_currentOrder);
+                }
+
+                Core.Context.SaveChanges();
+                MessageBox.Show("Данные успешно сохранены!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при сохранении: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Close();
+        private void BtnBack_Click(object sender, RoutedEventArgs e) => Close();
     }
 }

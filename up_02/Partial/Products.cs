@@ -1,41 +1,62 @@
 ﻿using System;
+using System.IO;
+using System.Windows.Media.Imaging;
 
 namespace up_02
 {
     /// <summary>
-    /// Частичный класс для расширения свойств товара.
-    /// Используется для добавления вычисляемых полей, которых нет в БД.
+    /// Частичный класс для расширения свойств товара (работа с картинками и ценами).
     /// </summary>
     public partial class Products
     {
         /// <summary>
-        /// Вычисляет итоговую цену товара с учетом скидки.
+        /// Загружает изображение с диска или из ресурсов проекта в формате BitmapImage.
         /// </summary>
-        /// <returns>Возвращает цену со скидкой (округленную до 2 знаков).</returns>
-        public double FinalPrice
+        public BitmapImage CoverPath
         {
             get
             {
-                if (Discount.HasValue && Discount.Value > 0)
+                var fileName = string.IsNullOrWhiteSpace(Image) ? "picture.png" : Image;
+                string physicalPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Image", fileName);
+
+                try
                 {
-                    return Math.Round(Price.Value - (Price.Value * Discount.Value / 100), 2);
+                    BitmapImage bitmapImage = new BitmapImage();
+                    bitmapImage.BeginInit();
+                    bitmapImage.CacheOption = BitmapCacheOption.OnLoad;
+
+                    if (File.Exists(physicalPath))
+                    {
+                        bitmapImage.UriSource = new Uri(physicalPath);
+                    }
+                    else
+                    {
+                        bitmapImage.UriSource = new Uri($"pack://application:,,,/Image/{fileName}");
+                    }
+
+                    bitmapImage.EndInit();
+                    bitmapImage.Freeze();
+                    return bitmapImage;
                 }
-                return Price.HasValue ? Price.Value : 0;
+                catch
+                {
+                    return null;
+                }
             }
         }
 
         /// <summary>
-        /// Формирует относительный путь к изображению товара для отображения в интерфейсе.
+        /// Вычисляет итоговую цену товара с учетом скидки.
         /// </summary>
-        /// <returns>Путь к картинке из папки Image. Если картинки нет, возвращает путь к заглушке.</returns>
-        public string ImagePath
+        public double FinalPrice
         {
             get
             {
-                if (string.IsNullOrEmpty(Image))
-                    return "/Image/picture.png";
-
-                return $"/Image/{Image}";
+                if (Discount > 0)
+                {
+                    return Math.Round(Price.Value - (Price.Value * Discount.Value / 100), 2);
+                }
+                return Price.Value;
             }
         }
     }
