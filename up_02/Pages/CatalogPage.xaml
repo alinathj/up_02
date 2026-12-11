@@ -1,0 +1,77 @@
+﻿<Page x:Class="up_02.Pages.CatalogPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:up_02.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="GatalogPage">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10">
+            <TextBlock x:Name="txtUserInfo" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,20,0"/>
+            <Button x:Name="btnGoToOrders" Content="Заказы" Click="btnGoToOrders_Click" Padding="10,5" Margin="0,0,10,0" Background="{StaticResource BrushAccent}"/>
+            <Button Content="Выйти" Click="btnLogout_Click" Padding="10,5"/>
+        </StackPanel>
+
+        <StackPanel x:Name="FilterPanel" Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBox x:Name="txtSearch" Width="150" Height="25" TextChanged="txtSearch_TextChanged" Margin="0,0,20,0"/>
+
+            <TextBlock Text="Категория:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <ComboBox x:Name="cmbCategoryFilter" Width="120" Height="25" DisplayMemberPath="Name" SelectionChanged="cmbCategoryFilter_SelectionChanged" Margin="0,0,20,0"/>
+
+            <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <ComboBox x:Name="cmbSort" Width="150" Height="25" SelectionChanged="cmbSort_SelectionChanged">
+                <ComboBoxItem Content="По умолчанию" IsSelected="True"/>
+                <ComboBoxItem Content="Цена (по возрастанию)"/>
+                <ComboBoxItem Content="Цена (по убыванию)"/>
+            </ComboBox>
+        </StackPanel>
+
+        <DataGrid x:Name="dgProducts" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" 
+                  LoadingRow="dgProducts_LoadingRow" CanUserAddRows="False" 
+                  MouseDoubleClick="dgProducts_MouseDoubleClick"
+                  RowHeight="170">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Фото" Width="170">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Source="{Binding ImagePath}" Stretch="Uniform" Width="150" Height="150" Margin="5"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="Артикул" Binding="{Binding Artickle}" Width="80"/>
+
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="TextWrapping" Value="Wrap"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Margin" Value="10,0"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="80"/>
+                <DataGridTextColumn Header="Скидка %" Binding="{Binding Discount}" Width="80"/>
+                <DataGridTextColumn Header="Кол-во" Binding="{Binding QuantityStock}" Width="70"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel x:Name="AdminButtonsPanel" Grid.Row="2" Orientation="Horizontal" 
+                    VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,20,20">
+            <Button Content="Добавить товар" Click="btnAddProduct_Click" Background="{StaticResource BrushAccent}" Padding="10,5" Margin="0,0,10,0"/>
+            <Button Content="Редактировать" Click="btnEditProduct_Click" Padding="10,5" Margin="0,0,10,0"/>
+            <Button Content="Удалить" Click="btnDeleteProduct_Click" Padding="10,5"/>
+        </StackPanel>
+    </Grid>
+</Page>
