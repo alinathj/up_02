@@ -34,7 +34,6 @@ namespace up_02.Windows
 
         private void FillFields()
         {
-            // Пытаемся загрузить картинку товара
             if (!string.IsNullOrEmpty(_currentProduct.Image))
             {
                 string fileName = Path.GetFileName(_currentProduct.Image);
@@ -82,7 +81,6 @@ namespace up_02.Windows
             if (!int.TryParse(txtQuantity.Text, out int quantity) || quantity < 0) return;
             if (!double.TryParse(txtDiscount.Text, out double discount) || discount < 0 || discount >= 100) return;
 
-            // Если пользователь выбрал новую картинку
             if (!string.IsNullOrEmpty(_selectedNewFilePath))
             {
                 try
@@ -145,7 +143,7 @@ namespace up_02.Windows
             {
                 _selectedNewFilePath = openFileDialog.FileName;
                 txtImage.Text = Path.GetFileName(_selectedNewFilePath);
-                DisplayImage(_selectedNewFilePath); // Показываем новую картинку
+                DisplayImage(_selectedNewFilePath);
             }
         }
 
@@ -166,14 +164,12 @@ namespace up_02.Windows
                 bitmap.BeginInit();
                 bitmap.CacheOption = BitmapCacheOption.OnLoad;
 
-                // 1. Проверяем, есть ли файл физически по указанному пути
                 if (File.Exists(filePath))
                 {
                     bitmap.UriSource = new Uri(filePath, UriKind.Absolute);
                 }
                 else
                 {
-                    // 2. Если это ресурс (вшит в программу), грузим через pack URI
                     string justName = Path.GetFileName(filePath);
                     bitmap.UriSource = new Uri($"pack://application:,,,/Images/{justName}", UriKind.Absolute);
                 }
@@ -183,7 +179,7 @@ namespace up_02.Windows
             }
             catch
             {
-                LoadDefaultImage(); // Если ничего не нашли, грузим заглушку
+                LoadDefaultImage();
             }
         }
 

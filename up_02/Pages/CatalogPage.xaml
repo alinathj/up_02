@@ -16,7 +16,6 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Шапка: Кнопка Выйти слева, ФИО справа -->
         <Grid Grid.Row="0" Margin="10">
             <TextBlock x:Name="txtUserInfo" FontSize="16" FontWeight="Bold" 
                        VerticalAlignment="Center" HorizontalAlignment="Right"/>

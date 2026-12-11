@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using up_02.Windows; // ВАЖНО: Windows с буквой S
+using up_02.Windows;
 
 namespace up_02.Pages
 {
@@ -113,7 +113,7 @@ namespace up_02.Pages
             {
                 border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#87CEEB"));
             }
-            else if (p.Discount > 15) // >15% для ВелосипедДрайв
+            else if (p.Discount > 15)
             {
                 border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#483D8B"));
             }
