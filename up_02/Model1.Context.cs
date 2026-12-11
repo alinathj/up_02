@@ -13,10 +13,10 @@ namespace up_02
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class ToysEntities : DbContext
+    public partial class Entities : DbContext
     {
-        public ToysEntities()
-            : base("name=ToysEntities")
+        public Entities()
+            : base("name=Entities")
         {
         }
     

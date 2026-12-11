@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:up_02.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="GatalogPage">
+      Title="Каталог товаров">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -18,7 +18,7 @@
 
         <Grid Grid.Row="0" Margin="10">
             <TextBlock x:Name="txtUserInfo" FontSize="16" FontWeight="Bold" 
-                       VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,90,0"/>
+                       VerticalAlignment="Center" HorizontalAlignment="Right"/>
             <Button Content="Выйти" Click="btnLogout_Click" Padding="10,5" 
                     HorizontalAlignment="Left" VerticalAlignment="Center"/>
         </Grid>
@@ -35,7 +35,7 @@
                 <ComboBoxItem Content="Количеству на складе (Убывание)"/>
             </ComboBox>
 
-            <TextBlock Text="Отфильтровать по: " Margin="5,0" VerticalAlignment="Center"/>
+            <TextBlock Text="Отфильтровать по поставщику: " Margin="5,0" VerticalAlignment="Center"/>
             <ComboBox x:Name="cmbSupplier" Width="Auto" SelectionChanged="cmbSupplier_SelectionChanged"/>
         </StackPanel>
 
@@ -58,13 +58,13 @@
 
                             <StackPanel Grid.Column="1" Orientation="Vertical" Margin="10">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="{Binding Category.CategoryTovara}" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Gategori.Name}" FontWeight="Bold"/>
                                     <TextBlock Text=" | "/>
                                     <TextBlock Text="{Binding Name}" FontWeight="Bold" TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <TextBlock Text="{Binding Description, StringFormat=Описание товара: {0}}" TextWrapping="Wrap" Margin="0,5"/>
-                                <TextBlock Text="{Binding Suppliers.Supplier, StringFormat=Поставщик: {0}}"/>
-                                <TextBlock Text="{Binding Manufacturers.Manufacturer, StringFormat=Производитель: {0}}"/>
+                                <TextBlock Text="{Binding Suppliers.Name, StringFormat=Поставщик: {0}}"/>
+                                <TextBlock Text="{Binding Manufacturers.Name, StringFormat=Производитель: {0}}"/>
 
                                 <StackPanel Orientation="Horizontal" Margin="0,5">
                                     <TextBlock Text="Цена: " VerticalAlignment="Center"/>
@@ -73,7 +73,7 @@
                                 </StackPanel>
 
                                 <TextBlock Text="{Binding Unit, StringFormat=Единица измерения: {0}}"/>
-                                <TextBlock Text="{Binding Quantity, StringFormat=Количество на складе: {0} }"/>
+                                <TextBlock Text="{Binding QuantityStock, StringFormat=Количество на складе: {0} }"/>
                             </StackPanel>
 
                             <StackPanel Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center">

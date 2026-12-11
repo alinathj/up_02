@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.TextFormatting;
 using up_02.Window;
 
 namespace up_02.Pages
@@ -13,23 +14,20 @@ namespace up_02.Pages
     /// <summary>
     /// Логика взаимодействия для страницы каталога товаров.
     /// </summary>
-    public partial class GatalogPage : Page
+    public partial class CatalogPage : Page
     {
         private List<Products> _allProducts = new List<Products>();
         public string Source = "";
         public string Sort = "";
         public string Fulter = "";
 
-        public GatalogPage()
+        public CatalogPage()
         {
             InitializeComponent();
             LoadData();
             UserRole();
         }
 
-        /// <summary>
-        /// Настраивает видимость элементов в зависимости от роли пользователя.
-        /// </summary>
         private void UserRole()
         {
             if (Core.CurrentUser != null)
@@ -65,9 +63,6 @@ namespace up_02.Pages
             }
         }
 
-        /// <summary>
-        /// Загружает данные из БД.
-        /// </summary>
         public void LoadData()
         {
             _allProducts = Core.Context.Products.Include(p => p.Category).Include(p => p.Suppliers).Include(p => p.Manufacturers).AsNoTracking().ToList();
@@ -80,9 +75,6 @@ namespace up_02.Pages
             ApplyFilter();
         }
 
-        /// <summary>
-        /// Применяет фильтры, поиск и сортировку к списку товаров.
-        /// </summary>
         public void ApplyFilter()
         {
             if (lstTovar == null) return;
@@ -116,9 +108,6 @@ namespace up_02.Pages
             lstTovar.ItemsSource = filteredList.ToList();
         }
 
-        /// <summary>
-        /// Обрабатывает событие загрузки элемента Border и устанавливает цвет его фона.
-        /// </summary>
         private void ItemBorder_Loaded(object sender, RoutedEventArgs e)
         {
             var border = sender as Border;
@@ -128,9 +117,9 @@ namespace up_02.Pages
             {
                 border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#87CEEB"));
             }
-            else if (p.Discount > 17)
+            else if (p.Discount > 12)
             {
-                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFDEAD"));
+                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F4A460"));
             }
             else
             {
@@ -198,10 +187,14 @@ namespace up_02.Pages
             {
                 try
                 {
-                    Core.Context.Products.Remove(product);
-                    Core.Context.SaveChanges();
-                    MessageBox.Show($"Товар {product.Name} успешно удален", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-                    LoadData();
+                    var productToDelete = Core.Context.Products.Find(product.IDProduct);
+                    if (productToDelete != null)
+                    {
+                        Core.Context.Products.Remove(productToDelete);
+                        Core.Context.SaveChanges();
+                        MessageBox.Show($"Товар {product.Name} успешно удален", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                        LoadData();
+                    }
                 }
                 catch (Exception ex)
                 {
