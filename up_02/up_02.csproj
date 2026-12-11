@@ -187,6 +187,13 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model1.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="docx\Алгоритм разработки %281%29.pdf" />
+    <None Include="docx\ДиаграммаПрецедентов.drawio" />
+    <None Include="docx\ДиаграммаПрецедентов.pdf" />
+    <None Include="docx\Скриншоты корректной работы системы Игрушки.docx" />
+    <None Include="docx\Скриншоты корректной работы системы Игрушки.pdf" />
+    <None Include="docx\Тестовые Сценарии - Маркетплейс Игрушек.docx" />
+    <None Include="docx\Тестовые Сценарии - Маркетплейс Игрушек.pdf" />
     <None Include="Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
     </None>
@@ -246,9 +253,7 @@
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="docx\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
