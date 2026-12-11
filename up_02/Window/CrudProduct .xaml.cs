@@ -22,6 +22,7 @@ namespace up_02.Window
             InitializeComponent();
             _currentProduct = products ?? new Products();
             _currentSavedFilePath = _currentProduct.Image;
+
             LoadData();
             FillFields();
         }
@@ -38,13 +39,17 @@ namespace up_02.Window
             if (!string.IsNullOrEmpty(_currentSavedFilePath))
             {
                 string fileName = Path.GetFileName(_currentSavedFilePath);
-                DisplayImage(Path.Combine(_imagesFolder, fileName));
+                DisplayImage(fileName); // Передаем только имя файла (например, "2.JPG")
+            }
+            else
+            {
+                DisplayImage(null); // Если картинки нет, грузим заглушку
             }
 
-            if (!string.IsNullOrEmpty(_currentProduct.Artikul))
+            if (_currentProduct.IDProduct > 0)
             {
                 spID.Visibility = Visibility.Visible;
-                txtArtikul.Text = _currentProduct.Artikul;
+                txtArtikul.Text = _currentProduct.IDProduct.ToString();
                 txtImage.Text = _currentProduct.Image ?? string.Empty;
                 txtName.Text = _currentProduct.Name;
                 cmbCategory.SelectedValue = _currentProduct.IDGategori;
@@ -58,8 +63,7 @@ namespace up_02.Window
             }
             else
             {
-                spID.Visibility = Visibility.Visible;
-                txtArtikul.Text = "NEW" + new Random().Next(100, 999);
+                spID.Visibility = Visibility.Collapsed;
                 txtUnit.Text = "шт.";
             }
         }
@@ -75,52 +79,26 @@ namespace up_02.Window
                 return;
             }
 
-            if (!decimal.TryParse(txtPrice.Text, out decimal price) || price <= 0)
-            {
-                MessageBox.Show("Цена должна быть числом больше 0", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
-            if (!int.TryParse(txtQuantity.Text, out int quantity) || quantity < 0)
-            {
-                MessageBox.Show("Количество товара не может быть отрицательным", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
-            if (!double.TryParse(txtDiscount.Text, out double discount) || discount < 0 || discount >= 100)
-            {
-                MessageBox.Show("Скидка должна быть числом не меньше 0 и не больше 100", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
+            if (!decimal.TryParse(txtPrice.Text, out decimal price) || price <= 0) return;
+            if (!int.TryParse(txtQuantity.Text, out int quantity) || quantity < 0) return;
+            if (!double.TryParse(txtDiscount.Text, out double discount) || discount < 0 || discount >= 100) return;
 
             if (!string.IsNullOrEmpty(_selectedNewFilePath))
             {
                 try
                 {
-                    if (!(ImgPreview.Source is BitmapImage previewBitmap)) return;
-
-                    if (previewBitmap.PixelWidth > 300 || previewBitmap.PixelHeight > 200)
+                    if (ImgPreview.Source is BitmapImage previewBitmap)
                     {
-                        MessageBox.Show("Размер изображения превышает лимит 300x200 пикселей.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                        return;
-                    }
-                    if (!Directory.Exists(_imagesFolder)) Directory.CreateDirectory(_imagesFolder);
+                        if (!Directory.Exists(_imagesFolder)) Directory.CreateDirectory(_imagesFolder);
+                        string fileName = Path.GetFileName(_selectedNewFilePath);
+                        string destinationPath = Path.Combine(_imagesFolder, fileName);
 
-                    string fileName = Path.GetFileName(_selectedNewFilePath);
-                    string destinationPath = Path.Combine(_imagesFolder, fileName);
-
-                    if (!string.IsNullOrWhiteSpace(_currentSavedFilePath) && !string.Equals(Path.GetFileName(_currentSavedFilePath), "picture.png", StringComparison.OrdinalIgnoreCase))
-                    {
-                        string oldImagePath = Path.Combine(_imagesFolder, Path.GetFileName(_currentSavedFilePath));
-                        if (File.Exists(oldImagePath) && !string.Equals(Path.GetFullPath(destinationPath), Path.GetFullPath(oldImagePath), StringComparison.OrdinalIgnoreCase))
-                            File.Delete(oldImagePath);
-                    }
-
-                    var encoder = new JpegBitmapEncoder();
-                    encoder.Frames.Add(BitmapFrame.Create(previewBitmap));
-                    using (var stream = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None))
-                    {
-                        encoder.Save(stream);
+                        var encoder = new JpegBitmapEncoder();
+                        encoder.Frames.Add(BitmapFrame.Create(previewBitmap));
+                        using (var stream = new FileStream(destinationPath, FileMode.Create, FileAccess.Write, FileShare.None))
+                        {
+                            encoder.Save(stream);
+                        }
                     }
                 }
                 catch (Exception ex)
@@ -130,19 +108,18 @@ namespace up_02.Window
                 }
             }
 
-            _currentProduct.Artikul = txtArtikul.Text.Trim();
             _currentProduct.Name = txtName.Text.Trim();
             _currentProduct.Description = txtDescription.Text.Trim();
             _currentProduct.Image = string.IsNullOrWhiteSpace(txtImage.Text) ? null : txtImage.Text.Trim();
             _currentProduct.IDGategori = (int)cmbCategory.SelectedValue;
             _currentProduct.IDManufacturers = (int)cmbManufacturer.SelectedValue;
             _currentProduct.IDSuppliers = (int)cmbSupplier.SelectedValue;
-            _currentProduct.Price = (float)price;
+            _currentProduct.Price = (double)price;
             _currentProduct.Unit = txtUnit.Text.Trim();
             _currentProduct.Quantity = quantity;
-            _currentProduct.Discount = (float)discount;
+            _currentProduct.Discount = discount;
 
-            if (Core.Context.Products.Find(_currentProduct.Artikul) == null)
+            if (_currentProduct.IDProduct == 0)
             {
                 Core.Context.Products.Add(_currentProduct);
             }
@@ -159,7 +136,11 @@ namespace up_02.Window
             }
         }
 
-        private void BtnBack_Click(object sender, RoutedEventArgs e) => Close();
+        private void BtnBack_Click(object sender, RoutedEventArgs e)
+        {
+            _selectedNewFilePath = null;
+            Close();
+        }
 
         private void BtnDowlound_Click(object sender, RoutedEventArgs e)
         {
@@ -170,39 +151,73 @@ namespace up_02.Window
             };
             if (openFileDialog.ShowDialog() == true)
             {
-                BitmapImage tempBitmap = new BitmapImage();
-                tempBitmap.BeginInit();
-                tempBitmap.UriSource = new Uri(openFileDialog.FileName);
-                tempBitmap.CacheOption = BitmapCacheOption.OnLoad;
-                tempBitmap.EndInit();
-
-                if (tempBitmap.PixelWidth > 300 || tempBitmap.PixelHeight > 200)
-                {
-                    MessageBox.Show("Размер изображения превышает допустимый лимит 300x200 пикселей.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return;
-                }
                 _selectedNewFilePath = openFileDialog.FileName;
                 txtImage.Text = Path.GetFileName(_selectedNewFilePath);
-                DisplayImage(_selectedNewFilePath);
+                DisplayImage(_selectedNewFilePath, true);
             }
         }
 
         /// <summary>
-        /// Загружает изображение по указанному пути и отображает его в элементе предпросмотра.
+        /// Загружает картинку по имени или полному пути.
         /// </summary>
-        private void DisplayImage(string FileName)
+        private void DisplayImage(string fileName, bool isFullPath = false)
         {
-            if (string.IsNullOrWhiteSpace(FileName) || !File.Exists(FileName))
+            if (string.IsNullOrWhiteSpace(fileName))
             {
-                ImgPreview.Source = null;
+                LoadDefaultImage();
                 return;
             }
-            BitmapImage bitmap = new BitmapImage();
-            bitmap.BeginInit();
-            bitmap.UriSource = new Uri(FileName);
-            bitmap.CacheOption = BitmapCacheOption.OnLoad;
-            bitmap.EndInit();
-            ImgPreview.Source = bitmap;
+
+            try
+            {
+                BitmapImage bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+
+                string pathToTry = isFullPath ? fileName : Path.Combine(_imagesFolder, fileName);
+
+                // 1. Проверяем физическое наличие файла
+                if (File.Exists(pathToTry))
+                {
+                    bitmap.UriSource = new Uri(pathToTry);
+                }
+                else
+                {
+                    // 2. Если физически нет, ищем как ресурс (внутри exe)
+                    string justName = isFullPath ? Path.GetFileName(fileName) : fileName;
+                    bitmap.UriSource = new Uri($"pack://application:,,,/Image/{justName}", UriKind.Absolute);
+                }
+
+                bitmap.EndInit();
+                ImgPreview.Source = bitmap;
+            }
+            catch
+            {
+                LoadDefaultImage();
+            }
+        }
+
+        private void LoadDefaultImage()
+        {
+            try
+            {
+                BitmapImage bitmap = new BitmapImage();
+                bitmap.BeginInit();
+
+                string defaultPath = Path.Combine(_imagesFolder, "picture.png");
+                if (File.Exists(defaultPath))
+                    bitmap.UriSource = new Uri(defaultPath);
+                else
+                    bitmap.UriSource = new Uri("pack://application:,,,/Image/picture.png", UriKind.Absolute);
+
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.EndInit();
+                ImgPreview.Source = bitmap;
+            }
+            catch
+            {
+                ImgPreview.Source = null;
+            }
         }
     }
 }

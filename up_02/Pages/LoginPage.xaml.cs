@@ -4,20 +4,15 @@ using System.Windows.Controls;
 
 namespace up_02.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для страницы авторизации.
-    /// </summary>
     public partial class LoginPage : Page
     {
         public LoginPage()
         {
             InitializeComponent();
+            // Меняем заголовок самого окна
+            if (Application.Current.MainWindow != null) Application.Current.MainWindow.Title = "Авторизация";
         }
 
-        /// <summary>
-        /// Обработчик нажатия на кнопку "Войти".
-        /// Проверяет логин и пароль в базе данных.
-        /// </summary>
         private void btnLogin_Click(object sender, RoutedEventArgs e)
         {
             string login = txtLogin.Text.Trim();
@@ -34,9 +29,7 @@ namespace up_02.Pages
             if (user != null)
             {
                 Core.CurrentUser = user;
-                MessageBox.Show($"Добро пожаловать, {user.FIO}!");
-
-                NavigationService.Navigate(new GatalogPage());
+                NavigationService.Navigate(new CatalogPage());
             }
             else
             {
@@ -44,14 +37,10 @@ namespace up_02.Pages
             }
         }
 
-        /// <summary>
-        /// Обработчик нажатия на кнопку "Войти как гость".
-        /// Очищает данные текущего пользователя и открывает каталог.
-        /// </summary>
         private void btnGuest_Click(object sender, RoutedEventArgs e)
         {
             Core.CurrentUser = null;
-            NavigationService.Navigate(new GatalogPage());
+            NavigationService.Navigate(new CatalogPage());
         }
     }
 }

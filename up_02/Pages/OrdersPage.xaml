@@ -3,10 +3,8 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:up_02.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="OrdersPage">
+      Background="{StaticResource BrushMainBackground}">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -15,24 +13,28 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Orientation="Horizontal" Margin="10">
-            <Button Content="Назад в каталог" Click="BtnBack_Click" Padding="10,5" Margin="0,0,20,0"/>
-            <TextBlock x:Name="txtUserInfoOrders" FontSize="16" FontWeight="Bold" VerticalAlignment="Center"/>
-        </StackPanel>
+        <!-- Шапка: Выйти и Назад слева, ФИО справа -->
+        <Grid Grid.Row="0" Margin="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                <Button Content="Выйти" Click="btnLogout_Click" Padding="10,5" Margin="0,0,10,0"/>
+                <Button Content="Назад" Click="BtnBack_Click" Padding="10,5"/>
+            </StackPanel>
+            <TextBlock x:Name="txtUserInfoOrders" VerticalAlignment="Center" HorizontalAlignment="Right" FontWeight="Bold"/>
+        </Grid>
 
         <ListBox Grid.Row="1" x:Name="lstOrders" MouseDoubleClick="lstOrders_SelectionChanged" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <Border Padding="5">
+                    <Border Padding="5" BorderBrush="LightGray" BorderThickness="0,0,0,1">
                         <Grid Margin="5">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="150"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Orientation="Vertical" Margin="10">
-                                <TextBlock Text="{Binding IDOrder, StringFormat='Номер заказа: {0}'}" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Artikul, StringFormat='Артикул заказа: {0}'}"/>
                                 <TextBlock Text="{Binding Status.StatusOrder, StringFormat='Статус заказа: {0}'}"/>
-                                <TextBlock Text="{Binding PVZ.City, StringFormat='Город: {0}'}"/>
+                                <TextBlock Text="{Binding PVZ.Address, StringFormat='Адрес: {0}'}"/>
                                 <TextBlock Text="{Binding OrderDate, StringFormat='Дата заказа: {0:dd.MM.yyyy}'}"/>
                             </StackPanel>
                             <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -45,7 +47,7 @@
         </ListBox>
 
         <StackPanel x:Name="TovarPanel" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10" Visibility="Collapsed">
-            <Button Content="Добавить заказ" Background="{StaticResource BrushAccent}" Width="200" Margin="0,0,10,0" Click="ButtonAddOrder_Click"/>
+            <Button Content="Добавить заказ" Background="{StaticResource BrushAccent}" Width="200" Click="ButtonAddOrder_Click" Margin="0,0,10,0"/>
             <Button Content="Удалить заказ" Background="{StaticResource BrushAccent}" Width="200" Click="ButtonDeleteOrder_Click"/>
         </StackPanel>
     </Grid>

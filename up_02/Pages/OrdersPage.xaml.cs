@@ -1,20 +1,20 @@
-﻿using System;
+﻿using up_02.Window;
+using System;
+using System.Data.Entity;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using up_02.Window;
 
 namespace up_02.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для страницы заказов.
-    /// </summary>
     public partial class OrdersPage : Page
     {
         public OrdersPage()
         {
             InitializeComponent();
+            // Меняем заголовок окна
+            if (Application.Current.MainWindow != null) Application.Current.MainWindow.Title = "Заказы";
             LoadData();
             UserRole();
         }
@@ -24,18 +24,18 @@ namespace up_02.Pages
             if (Core.CurrentUser != null && Core.CurrentUser.IDRoles == 1)
             {
                 TovarPanel.Visibility = Visibility.Visible;
-                txtUserInfoOrders.Text = $"Заказы (Администратор: {Core.CurrentUser.FIO})";
+                txtUserInfoOrders.Text = $"Администратор: {Core.CurrentUser.FIO}";
             }
             else
             {
                 TovarPanel.Visibility = Visibility.Collapsed;
-                if (Core.CurrentUser != null) txtUserInfoOrders.Text = $"Заказы (Менеджер: {Core.CurrentUser.FIO})";
+                if (Core.CurrentUser != null) txtUserInfoOrders.Text = $"Менеджер: {Core.CurrentUser.FIO}";
             }
         }
 
         private void LoadData()
         {
-            lstOrders.ItemsSource = Core.Context.Orders.ToList();
+            lstOrders.ItemsSource = Core.Context.Orders.Include(o => o.Status).Include(o => o.PVZ).ToList();
         }
 
         private void ButtonAddOrder_Click(object sender, RoutedEventArgs e)
@@ -45,9 +45,6 @@ namespace up_02.Pages
             LoadData();
         }
 
-        /// <summary>
-        /// Обрабатывает нажатие кнопки удаления заказа.
-        /// </summary>
         private void ButtonDeleteOrder_Click(object sender, RoutedEventArgs e)
         {
             var order = lstOrders.SelectedItem as Orders;
@@ -56,17 +53,15 @@ namespace up_02.Pages
                 MessageBox.Show("Сначала выберите заказ!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-
-            if (MessageBox.Show($"Вы уверены в удалении заказа №{order.IDOrder}?", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            if (MessageBox.Show($"Вы уверены в удалении заказа №{order.IDOrder}?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 try
                 {
                     var orderProducts = Core.Context.OrderProduct.Where(op => op.IDOrder == order.IDOrder).ToList();
                     Core.Context.OrderProduct.RemoveRange(orderProducts);
                     Core.Context.Orders.Remove(order);
-
                     Core.Context.SaveChanges();
-                    MessageBox.Show($"Заказ {order.IDOrder} успешно удалён", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show($"Заказ {order.IDOrder} успешно удалён", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
                     LoadData();
                 }
                 catch (Exception ex)
@@ -79,7 +74,6 @@ namespace up_02.Pages
         private void lstOrders_SelectionChanged(object sender, MouseButtonEventArgs e)
         {
             if (Core.CurrentUser == null || Core.CurrentUser.IDRoles != 1) return;
-
             var selectedTovar = lstOrders.SelectedItem as Orders;
             if (selectedTovar == null) return;
 
@@ -90,7 +84,13 @@ namespace up_02.Pages
 
         private void BtnBack_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new GatalogPage());
+            NavigationService.Navigate(new CatalogPage());
+        }
+
+        private void btnLogout_Click(object sender, RoutedEventArgs e)
+        {
+            Core.CurrentUser = null;
+            NavigationService.Navigate(new LoginPage());
         }
     }
 }

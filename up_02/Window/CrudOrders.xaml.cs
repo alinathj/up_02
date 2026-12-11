@@ -35,29 +35,41 @@ namespace up_02.Window
         {
             cmbStatus.ItemsSource = Core.Context.Status.ToList();
             cmbPVZ.ItemsSource = Core.Context.PVZ.ToList();
-            cmbUser.ItemsSource = Core.Context.Users.ToList();
         }
 
-        /// <summary>
-        /// Заполняет элементы управления формы данными текущего заказа.
-        /// </summary>
         private void FillFields()
         {
             if (_currentOrder != null)
             {
-                if (_currentOrder.IDUsers > 0) cmbUser.SelectedValue = _currentOrder.IDUsers;
-                if (_currentOrder.IDStatus > 0) cmbStatus.SelectedValue = _currentOrder.IDStatus;
-                if (_currentOrder.AddressPoint > 0) cmbPVZ.SelectedValue = _currentOrder.AddressPoint;
+                txtArtikul.Text = _currentOrder.Artikul;
             }
 
-            dpOrderDate.SelectedDate = _currentOrder.OrderDate == default(DateTime) ? DateTime.Today : _currentOrder.OrderDate;
-            dpDeliveryDate.SelectedDate = _currentOrder.DeliveryDate == default(DateTime) ? DateTime.Today.AddDays(3) : _currentOrder.DeliveryDate;
+            if (_currentOrder.IDStatus > 0)
+            {
+                cmbStatus.SelectedValue = _currentOrder.IDStatus;
+            }
+
+            if (_currentOrder.AddressPoint > 0)
+            {
+                cmbPVZ.SelectedValue = _currentOrder.AddressPoint;
+            }
+
+            dpOrderDate.SelectedDate = _currentOrder.OrderDate == default(DateTime)
+                ? DateTime.Today
+                : _currentOrder.OrderDate;
+
+            dpDeliveryDate.SelectedDate = _currentOrder.DeliveryDate == default(DateTime)
+                ? DateTime.Today.AddDays(3)
+                : _currentOrder.DeliveryDate;
         }
 
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
-            if (cmbUser.SelectedItem == null || cmbStatus.SelectedItem == null || cmbPVZ.SelectedItem == null ||
-                !dpOrderDate.SelectedDate.HasValue || !dpDeliveryDate.SelectedDate.HasValue)
+            if (string.IsNullOrWhiteSpace(txtArtikul.Text) ||
+                cmbStatus.SelectedItem == null ||
+                cmbPVZ.SelectedItem == null ||
+                !dpOrderDate.SelectedDate.HasValue ||
+                !dpDeliveryDate.SelectedDate.HasValue)
             {
                 MessageBox.Show("Заполните все поля!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -71,7 +83,7 @@ namespace up_02.Window
 
             try
             {
-                _currentOrder.IDUsers = (int)cmbUser.SelectedValue;
+                _currentOrder.Artikul = txtArtikul.Text;
                 _currentOrder.IDStatus = (int)cmbStatus.SelectedValue;
                 _currentOrder.AddressPoint = (int)cmbPVZ.SelectedValue;
                 _currentOrder.OrderDate = dpOrderDate.SelectedDate.Value;
@@ -79,12 +91,13 @@ namespace up_02.Window
 
                 if (_currentOrder.IDOrder == 0)
                 {
+                    _currentOrder.IDUsers = Core.CurrentUser != null ? Core.CurrentUser.ID : 1;
                     _currentOrder.Kod = (Core.Context.Orders.Max(o => (int?)o.Kod) ?? 0) + 1;
                     Core.Context.Orders.Add(_currentOrder);
                 }
 
                 Core.Context.SaveChanges();
-                MessageBox.Show("Данные успешно сохранены!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show("Данные успешно сохранены!", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
                 Close();
             }
             catch (Exception ex)
@@ -93,6 +106,9 @@ namespace up_02.Window
             }
         }
 
-        private void BtnBack_Click(object sender, RoutedEventArgs e) => Close();
+        private void BtnBack_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
     }
 }

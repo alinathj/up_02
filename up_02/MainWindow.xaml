@@ -3,7 +3,6 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="МирИгрушек" Height="700" Width="1000"
         WindowStartupLocation="CenterScreen"
-        Icon="/Image/icon.ico"
         Background="{StaticResource BrushMainBackground}">
 
     <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" />

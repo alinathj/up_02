@@ -5,14 +5,16 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:up_02.Window"
         mc:Ignorable="d"
-        Title="CrudOrders" Height="450" Width="800">
+        Background="{StaticResource BrushSecondaryBackground}"
+        Title="Редактирование/добавление заказов" Height="450" Width="800">
+
     <Grid Margin="20">
-        <Border Width="400">
+        <Border Width="500">
             <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="650">
                 <StackPanel>
                     <StackPanel Margin="0,0,0,10">
-                        <TextBlock Text="Клиент:" Margin="0,0,0,4"/>
-                        <ComboBox x:Name="cmbUser" DisplayMemberPath="FIO" SelectedValuePath="ID"/>
+                        <TextBlock Text="Артикул товара:" Margin="0,0,0,4"/>
+                        <TextBox x:Name="txtArtikul"/>
                     </StackPanel>
 
                     <StackPanel Margin="0,0,0,10">
@@ -22,7 +24,7 @@
 
                     <StackPanel Margin="0,0,0,10">
                         <TextBlock Text="Адрес пункта выдачи:" Margin="0,0,0,4"/>
-                        <ComboBox x:Name="cmbPVZ" SelectedValuePath="ID" DisplayMemberPath="City"/>
+                        <ComboBox x:Name="cmbPVZ" SelectedValuePath="ID" DisplayMemberPath="Address"/>
                     </StackPanel>
 
                     <StackPanel Margin="0,0,0,10">
@@ -35,8 +37,8 @@
                         <DatePicker x:Name="dpDeliveryDate"/>
                     </StackPanel>
 
-                    <Button Content="Сохранить" Click="BtnSave_Click" Margin="0,20,0,5" Height="35" Background="{StaticResource BrushAccent}"/>
-                    <Button Content="Назад без сохранения" Click="BtnBack_Click" Height="30"/>
+                    <Button Content="Сохранить" Click="BtnSave_Click" Margin="0,20,0,5"/>
+                    <Button Content="Назад без сохранения" Click="BtnBack_Click"  Background="{StaticResource BrushAccent}" BorderThickness="1"/>
                 </StackPanel>
             </ScrollViewer>
         </Border>

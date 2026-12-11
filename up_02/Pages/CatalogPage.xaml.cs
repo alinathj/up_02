@@ -1,4 +1,5 @@
-﻿using System;
+﻿using up_02.Window;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
@@ -7,13 +8,9 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.TextFormatting;
-using up_02.Window;
 
 namespace up_02.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для страницы каталога товаров.
-    /// </summary>
     public partial class CatalogPage : Page
     {
         private List<Products> _allProducts = new List<Products>();
@@ -24,48 +21,49 @@ namespace up_02.Pages
         public CatalogPage()
         {
             InitializeComponent();
+            // Меняем заголовок окна
+            if (Application.Current.MainWindow != null) Application.Current.MainWindow.Title = "Каталог товаров";
             LoadData();
             UserRole();
         }
 
         private void UserRole()
         {
-            if (Core.CurrentUser != null)
+            if (Core.CurrentUser == null)
             {
-                switch (Core.CurrentUser.IDRoles)
-                {
-                    case 1:
-                        FilterPanel.Visibility = Visibility.Visible;
-                        TovarPanel.Visibility = Visibility.Visible;
-                        btnOrder.Visibility = Visibility.Visible;
-                        txtUserInfo.Text = $"Администратор: {Core.CurrentUser.FIO}";
-                        break;
-                    case 2:
-                        FilterPanel.Visibility = Visibility.Visible;
-                        TovarPanel.Visibility = Visibility.Collapsed;
-                        btnOrder.Visibility = Visibility.Visible;
-                        txtUserInfo.Text = $"Менеджер: {Core.CurrentUser.FIO}";
-                        break;
-                    default:
-                        FilterPanel.Visibility = Visibility.Collapsed;
-                        TovarPanel.Visibility = Visibility.Collapsed;
-                        btnOrder.Visibility = Visibility.Collapsed;
-                        txtUserInfo.Text = $"Клиент: {Core.CurrentUser.FIO}";
-                        break;
-                }
-            }
-            else
-            {
-                FilterPanel.Visibility = Visibility.Collapsed;
-                TovarPanel.Visibility = Visibility.Collapsed;
-                btnOrder.Visibility = Visibility.Collapsed;
                 txtUserInfo.Text = "Гость";
+                FilterPanel.Visibility = Visibility.Collapsed;
+                return;
             }
+
+            string roleName = "";
+            switch (Core.CurrentUser.IDRoles)
+            {
+                case 1:
+                    roleName = "Администратор";
+                    FilterPanel.Visibility = Visibility.Visible;
+                    TovarPanel.Visibility = Visibility.Visible;
+                    btnOrder.Visibility = Visibility.Visible;
+                    break;
+                case 2:
+                    roleName = "Менеджер";
+                    FilterPanel.Visibility = Visibility.Visible;
+                    TovarPanel.Visibility = Visibility.Collapsed;
+                    btnOrder.Visibility = Visibility.Visible;
+                    break;
+                default:
+                    roleName = "Клиент";
+                    FilterPanel.Visibility = Visibility.Collapsed;
+                    TovarPanel.Visibility = Visibility.Collapsed;
+                    btnOrder.Visibility = Visibility.Collapsed;
+                    break;
+            }
+            txtUserInfo.Text = $"{roleName}: {Core.CurrentUser.FIO}";
         }
 
         public void LoadData()
         {
-            _allProducts = Core.Context.Products.Include(p => p.Category).Include(p => p.Suppliers).Include(p => p.Manufacturers).AsNoTracking().ToList();
+            _allProducts = Core.Context.Products.Include(p => p.Category).Include(p => p.Suppliers).Include(p => p.Manufacturers).ToList();
 
             var SupplerName = Core.Context.Suppliers.Select(s => s.Supplier).Distinct().OrderBy(s => s).ToList();
             SupplerName.Insert(0, "Все поставщики");
@@ -77,8 +75,6 @@ namespace up_02.Pages
 
         public void ApplyFilter()
         {
-            if (lstTovar == null) return;
-
             IEnumerable<Products> filteredList = _allProducts;
 
             if (!string.IsNullOrWhiteSpace(Source))
@@ -117,9 +113,9 @@ namespace up_02.Pages
             {
                 border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#87CEEB"));
             }
-            else if (p.Discount > 12)
+            else if (p.Discount > 17)
             {
-                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#F4A460"));
+                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFDEAD"));
             }
             else
             {
@@ -151,7 +147,6 @@ namespace up_02.Pages
 
         private void cmbPrice_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (cmbPrice == null) return;
             if (cmbPrice.SelectedItem is ComboBoxItem comboBoxItem)
             {
                 Sort = comboBoxItem.Content.ToString();
@@ -161,9 +156,8 @@ namespace up_02.Pages
 
         private void cmbSupplier_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (cmbSupplier == null) return;
             string selected = cmbSupplier.SelectedItem as string;
-            Fulter = selected == "Все поставщики" ? "" : (selected ?? "");
+            Fulter = (selected == "Все поставщики") ? "" : (selected ?? "");
             ApplyFilter();
         }
 
@@ -183,18 +177,14 @@ namespace up_02.Pages
                 return;
             }
 
-            if (MessageBox.Show($"Вы уверены в удалении товара \"{product.Name}\"?", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            if (MessageBox.Show($"Вы уверены в удалении товара \"{product.Name}\"?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 try
                 {
-                    var productToDelete = Core.Context.Products.Find(product.IDProduct);
-                    if (productToDelete != null)
-                    {
-                        Core.Context.Products.Remove(productToDelete);
-                        Core.Context.SaveChanges();
-                        MessageBox.Show($"Товар {product.Name} успешно удален", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-                        LoadData();
-                    }
+                    Core.Context.Products.Remove(product);
+                    Core.Context.SaveChanges();
+                    MessageBox.Show($"Товар {product.Name} успешно удален", "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
+                    LoadData();
                 }
                 catch (Exception ex)
                 {
@@ -206,7 +196,6 @@ namespace up_02.Pages
         private void lstTovar_SelectionChanged(object sender, MouseButtonEventArgs e)
         {
             if (Core.CurrentUser == null || Core.CurrentUser.IDRoles != 1) return;
-
             var selectedTovar = lstTovar.SelectedItem as Products;
             if (selectedTovar != null)
             {

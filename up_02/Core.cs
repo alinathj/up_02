@@ -8,7 +8,7 @@ namespace up_02
         /// <summary>
         /// Контекст базы данных для доступа к таблицам (сущностям) Entity Framework.
         /// </summary>
-        public static ToysEntities Context = new ToysEntities();
+        public static Entities Context = new Entities();
 
         /// <summary>
         /// Текущий авторизованный пользователь. 
