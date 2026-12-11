@@ -18,7 +18,6 @@ namespace up_02
             {
                 string fileName = string.IsNullOrWhiteSpace(Image) ? "picture.png" : Image;
 
-                // 1. Пытаемся найти файл физически на диске
                 string physicalPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Image", fileName);
                 if (File.Exists(physicalPath))
                 {
@@ -35,7 +34,6 @@ namespace up_02
                     catch { }
                 }
 
-                // 2. Пытаемся найти как ресурс (если в свойствах стоит "Ресурс")
                 try
                 {
                     BitmapImage bitmap = new BitmapImage();
@@ -48,7 +46,6 @@ namespace up_02
                 }
                 catch
                 {
-                    // 3. Если ничего не нашли, грузим заглушку picture.png
                     try
                     {
                         BitmapImage fallback = new BitmapImage();

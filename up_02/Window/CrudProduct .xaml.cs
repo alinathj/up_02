@@ -39,11 +39,11 @@ namespace up_02.Window
             if (!string.IsNullOrEmpty(_currentSavedFilePath))
             {
                 string fileName = Path.GetFileName(_currentSavedFilePath);
-                DisplayImage(fileName); // Передаем только имя файла (например, "2.JPG")
+                DisplayImage(fileName);
             }
             else
             {
-                DisplayImage(null); // Если картинки нет, грузим заглушку
+                DisplayImage(null);
             }
 
             if (_currentProduct.IDProduct > 0)
@@ -176,14 +176,12 @@ namespace up_02.Window
 
                 string pathToTry = isFullPath ? fileName : Path.Combine(_imagesFolder, fileName);
 
-                // 1. Проверяем физическое наличие файла
                 if (File.Exists(pathToTry))
                 {
                     bitmap.UriSource = new Uri(pathToTry);
                 }
                 else
                 {
-                    // 2. Если физически нет, ищем как ресурс (внутри exe)
                     string justName = isFullPath ? Path.GetFileName(fileName) : fileName;
                     bitmap.UriSource = new Uri($"pack://application:,,,/Image/{justName}", UriKind.Absolute);
                 }

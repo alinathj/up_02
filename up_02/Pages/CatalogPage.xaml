@@ -16,13 +16,11 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Шапка: Выйти слева, ФИО справа -->
         <Grid Grid.Row="0" Margin="10">
             <Button Content="Выйти" Click="btnLogout_Click" Padding="10,5" HorizontalAlignment="Left" VerticalAlignment="Center"/>
             <TextBlock x:Name="txtUserInfo" VerticalAlignment="Center" HorizontalAlignment="Right" FontWeight="Bold"/>
         </Grid>
 
-        <!-- Панель фильтров -->
         <StackPanel x:Name="FilterPanel" Margin="10,0,10,10" Orientation="Horizontal" Grid.Row="1" VerticalAlignment="Center" Visibility="Collapsed">
             <TextBlock Text="Поиск: " VerticalAlignment="Center"/>
             <TextBox x:Name="txtSource" Width="150" TextChanged="txtSource_TextChanged" Height="25"/>
@@ -37,7 +35,6 @@
             <ComboBox x:Name="cmbSupplier" Width="Auto" SelectionChanged="cmbSupplier_SelectionChanged" Height="25"/>
         </StackPanel>
 
-        <!-- Список карточек -->
         <ListBox Grid.Row="2" x:Name="lstTovar" MouseDoubleClick="lstTovar_SelectionChanged" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListBox.ItemTemplate>
                 <DataTemplate>
@@ -82,7 +79,6 @@
             </ListBox.ItemTemplate>
         </ListBox>
 
-        <!-- Кнопки внизу -->
         <Button x:Name="btnOrder" Content="Заказы" Background="{StaticResource BrushAccent}" Width="200" Margin="10" Grid.Row="3" HorizontalAlignment="Left" Click="BtnOrders_Click" Visibility="Collapsed"/>
         <StackPanel x:Name="TovarPanel" Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10" Visibility="Collapsed">
             <Button Content="Добавить товар" Background="{StaticResource BrushAccent}" Width="200" Click="ButtonAddProduct_Click" Margin="0,0,10,0"/>

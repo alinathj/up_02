@@ -21,7 +21,6 @@ namespace up_02.Pages
         public CatalogPage()
         {
             InitializeComponent();
-            // Меняем заголовок окна
             if (Application.Current.MainWindow != null) Application.Current.MainWindow.Title = "Каталог товаров";
             LoadData();
             UserRole();

@@ -9,7 +9,6 @@ namespace up_02.Pages
         public LoginPage()
         {
             InitializeComponent();
-            // Меняем заголовок самого окна
             if (Application.Current.MainWindow != null) Application.Current.MainWindow.Title = "Авторизация";
         }
 

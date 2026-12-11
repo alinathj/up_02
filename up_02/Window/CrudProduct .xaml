@@ -11,20 +11,17 @@
         <Border Width="500" Background="White" BorderBrush="LightGray" BorderThickness="1" Padding="15" CornerRadius="5">
             <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="600">
                 <StackPanel>
-                    <!-- Блок с артикулом -->
                     <StackPanel x:Name="spID" Orientation="Vertical" Margin="0,0,0,10">
                         <TextBlock Text="Артикул товара"/>
                         <TextBox x:Name="txtArtikul" IsReadOnly="True" Height="25"/>
                     </StackPanel>
 
-                    <!-- Блок с фото -->
                     <StackPanel Orientation="Vertical" Margin="0,0,0,10">
                         <TextBlock Text="Фото товара"/>
                         <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
                             <TextBox x:Name="txtImage" Height="25" Width="300" Margin="0,0,5,0" IsReadOnly="True"/>
                             <Button Content="Загрузить фото" Height="25" Click="BtnDowlound_Click" Background="{StaticResource BrushAccent}"/>
                         </StackPanel>
-                        <!-- Рамка для картинки (чтобы было видно, где она должна быть) -->
                         <Border BorderBrush="Gray" BorderThickness="1" Width="150" Height="150" Background="#F0F0F0" HorizontalAlignment="Center" Margin="0,5">
                             <Image x:Name="ImgPreview" Stretch="Uniform"/>
                         </Border>

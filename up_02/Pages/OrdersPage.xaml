@@ -13,7 +13,6 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Шапка: Выйти и Назад слева, ФИО справа -->
         <Grid Grid.Row="0" Margin="10">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
                 <Button Content="Выйти" Click="btnLogout_Click" Padding="10,5" Margin="0,0,10,0"/>

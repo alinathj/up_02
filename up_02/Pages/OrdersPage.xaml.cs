@@ -13,7 +13,6 @@ namespace up_02.Pages
         public OrdersPage()
         {
             InitializeComponent();
-            // Меняем заголовок окна
             if (Application.Current.MainWindow != null) Application.Current.MainWindow.Title = "Заказы";
             LoadData();
             UserRole();
