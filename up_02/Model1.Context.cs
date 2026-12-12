@@ -13,10 +13,10 @@ namespace up_02
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class BicycleEntities : DbContext
+    public partial class BicycleEntities1 : DbContext
     {
-        public BicycleEntities()
-            : base("name=BicycleEntities")
+        public BicycleEntities1()
+            : base("name=BicycleEntities1")
         {
         }
     

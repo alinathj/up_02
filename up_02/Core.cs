@@ -11,7 +11,7 @@ namespace up_02
         /// <summary>
         /// Контекст базы данных.
         /// </summary>
-        public static BicycleEntities Context = new BicycleEntities();
+        public static BicycleEntities1 Context = new BicycleEntities1();
 
         /// <summary>
         /// Текущий авторизованный пользователь.
