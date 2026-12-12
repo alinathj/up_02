@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:up_02.Window"
-        mc:Ignorable="d"
+        mc:Ignorable="d" 
         Title="Редактирование/добавление заказов" Height="450" Width="800">
     <Grid Margin="20">
         <Border Width="400">
