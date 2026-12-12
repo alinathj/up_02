@@ -12,7 +12,7 @@
             <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="600">
                 <StackPanel>
                     <StackPanel x:Name="spID" Orientation="Vertical" Margin="0,0,0,10">
-                        <TextBlock Text="Артикул товара"/>
+                        <TextBlock Text="ID"/>
                         <TextBox x:Name="txtID" IsReadOnly="True" Height="25"/>
                     </StackPanel>
 
