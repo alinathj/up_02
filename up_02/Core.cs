@@ -11,7 +11,7 @@ namespace up_02
         /// <summary>
         /// Контекст базы данных для доступа к таблицам.
         /// </summary>
-        public static DemoStroyEntities Context = new DemoStroyEntities();
+        public static StroyEntities Context = new StroyEntities();
 
         /// <summary>
         /// Текущий авторизованный пользователь. Равен null, если в системе гость.
