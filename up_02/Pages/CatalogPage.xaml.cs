@@ -114,7 +114,7 @@ namespace up_02.Pages
 
             if (p.Quantity == 0) 
             {
-                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#87CEEB"));
+                border.Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#ADD8E6"));
             }
             else if (p.Discount > 12)
             {
