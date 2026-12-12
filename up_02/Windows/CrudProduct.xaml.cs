@@ -107,6 +107,7 @@ namespace up_02.Windows
             }
 
             _currentProduct.Name = txtName.Text.Trim();
+            _currentProduct.Artikul = null;
             _currentProduct.Description = txtDescription.Text.Trim();
             _currentProduct.Image = string.IsNullOrWhiteSpace(txtImage.Text) ? null : txtImage.Text.Trim();
             _currentProduct.IDGategori = (int)cmbCategory.SelectedValue;
